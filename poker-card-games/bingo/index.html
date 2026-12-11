@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>數字賓果</title>
+<meta name="claude:search" content="幼兒數字賓果對戰遊戲：看提示牌（算式、比大小、數圖案）算出答案，點自己 3×3 卡片上的數字蓋星星，比電腦小怪獸先連成一條線就贏。大班玩 1 到 10，小一玩 1 到 20 的加減法，答對連擊可以凍住小怪獸。明亮圓潤的卡通風格，平板和投影都適合。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+/* 版面：左提示牌、中我的卡片、右小怪獸卡片；手機改成由上到下。單一明亮外觀，不做深色。 */
+:root{
+  --bg:#EAF6FF;
+  --ink:#35508A;
+  --soft:#56709F;
+  --paper:#FFFFFF;
+  --line:#CFE6FA;
+  --cell:#F5FAFF;
+  --sun:#FFCB47;
+  --sun-deep:#F0A200;
+  --sun-pale:#FFF0BD;
+  --red:#E5484D;
+  --mint:#1FAE88;
+  --grape:#6D7BFF;
+  --foe:#FF7A59;
+  --foe-pale:#FFE5DB;
+  --ice:#4FB4F5;
+  --ice-pale:#DCF1FF;
+  --blue:#4DB2FF;
+  --blue-deep:#2A8FE6;
+  --blue-pale:#DDF0FF;
+  --font-cute:'Huninn','Zen Maru Gothic','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-ui:'Zen Maru Gothic','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-num:'Fredoka','Zen Maru Gothic','Noto Sans TC',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(circle at 6% 10%,rgba(255,255,255,.9) 0 70px,transparent 71px),
+                   radial-gradient(circle at 95% 6%,rgba(255,255,255,.7) 0 110px,transparent 111px),
+                   radial-gradient(circle at 92% 98%,rgba(255,255,255,.8) 0 90px,transparent 91px);
+  background-attachment:fixed;
+}
+button{font-family:inherit;color:inherit;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <i class="s" style="left:5%;top:34%;width:34px;height:34px;background:#FFD66B"></i>
+  <i class="c" style="left:14%;top:76%;width:26px;height:26px;background:#9CD3FF;animation-delay:-3s"></i>
+  <i class="s" style="left:91%;top:42%;width:40px;height:40px;background:#9BD3FF;animation-delay:-5s"></i>
+  <i class="c" style="left:84%;top:80%;width:30px;height:30px;background:#9FE3C6;animation-delay:-2s"></i>
+  <i class="s" style="left:47%;top:92%;width:30px;height:30px;background:#9CD3FF;animation-delay:-6s"></i>
+  <i class="c" style="left:68%;top:6%;width:22px;height:22px;background:#CFC8FF;animation-delay:-4s"></i>
+  <i class="s" style="left:30%;top:4%;width:28px;height:28px;background:#FFD66B;animation-delay:-1s"></i>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.5S3 15.6 3 9.4A4.9 4.9 0 0 1 12 6.8a4.9 4.9 0 0 1 9 2.6c0 6.2-9 12.1-9 12.1z"/></symbol>
+    <symbol id="s-diamond" viewBox="0 0 24 24"><path d="M12 1.5l8 10.5-8 10.5L4 12z"/></symbol>
+    <symbol id="s-spade" viewBox="0 0 24 24"><path d="M12 1.5C9 7 3.5 9.6 3.5 14.2a4.2 4.2 0 0 0 7.3 2.8c-.2 2.1-1 3.6-2.6 4.6h7.6c-1.6-1-2.4-2.5-2.6-4.6a4.2 4.2 0 0 0 7.3-2.8C20.5 9.6 15 7 12 1.5z"/></symbol>
+    <symbol id="s-club" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.3"/><circle cx="7" cy="14" r="4.3"/><circle cx="17" cy="14" r="4.3"/><path d="M12 11l-3.6 10.5h7.2z"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.app{
+  max-width:1120px;margin:0 auto;
+  padding-block:calc(14px + env(safe-area-inset-top,0px)) calc(28px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px;
+}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.title h1{margin:0;font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.1;letter-spacing:.04em}
+.title p{margin:2px 0 0;color:var(--soft);font-weight:700;font-size:.95rem}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--paper);border:3px solid var(--ink);border-radius:999px}
+.seg button,.snd{border:0;background:transparent;border-radius:999px;padding:.4rem .9rem;font-size:.95rem;font-weight:700;cursor:pointer;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.snd{background:var(--paper);border:3px solid var(--ink)}
+.snd[aria-pressed="false"]{color:var(--soft);background:#EDF2F8}
+</style>
+<main class="app">
+  <header class="top">
+    <div class="title">
+      <h1>數字賓果大對決</h1>
+      <p id="sub">解開提示牌，比小怪獸先連成一條線！</p>
+    </div>
+    <div class="tools">
+      <button type="button" id="reset" class="snd">換設定</button>
+      <button type="button" id="snd" class="snd" aria-pressed="true">聲音：開</button>
+    </div>
+  </header>
+
+<style>
+.stage{display:grid;grid-template-columns:230px minmax(0,1fr) 250px;gap:22px;align-items:start}
+.colhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 4px 10px}
+.colhead h2{margin:0;font-size:1.15rem;font-weight:900;letter-spacing:.06em}
+.colhead span{color:var(--soft);font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
+
+/* 提示牌 */
+.clues{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.clue{
+  position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;cursor:pointer;
+  border-radius:16px;border:4px solid var(--ink);background:var(--paper);
+  box-shadow:0 6px 0 rgba(53,80,138,.2);transition:opacity .25s,transform .1s;
+}
+.clue:active{transform:scale(.97)}
+.clue .face{container-type:inline-size;position:absolute;inset:0;display:grid;place-items:center;color:var(--sc,var(--ink))}
+.clue .corner{position:absolute;width:9cqw;height:9cqw}
+.clue .corner svg{width:100%;height:100%;fill:currentColor;display:block}
+.clue .tl{left:5cqw;top:5cqw}
+.clue .br{right:5cqw;bottom:5cqw;transform:rotate(180deg)}
+.clue .expr{font:700 21cqw var(--font-num);color:var(--ink);line-height:1;white-space:nowrap;letter-spacing:.02em}
+.clue .expr em{font-style:normal;color:var(--grape)}
+.clue .cmp{font:700 15cqw var(--font-ui);color:var(--ink);line-height:1.2;text-align:center}
+.clue .cmp b{font:700 21cqw var(--font-num);color:var(--grape);padding-inline:2cqw}
+.clue .pips{display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw;max-width:78cqw}
+.clue .pips svg{width:14cqw;height:14cqw;fill:currentColor;display:block}
+.clue.empty{background:transparent;border-style:dashed;border-color:var(--line);box-shadow:none;cursor:default}
+.clue.empty .face{display:none}
+.clue.deal{animation:deal .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes deal{0%{transform:translateY(-24px) rotate(-6deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+.clue.gone-me,.clue.gone-foe,.clue.gone-p1,.clue.gone-p2{opacity:.45;cursor:default}
+.clue.gone-me::after,.clue.gone-foe::after,.clue.gone-p1::after,.clue.gone-p2::after{
+  position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;
+  font:900 1.5rem var(--font-ui);letter-spacing:.1em;color:#fff;
+}
+.clue.gone-me::after{content:"答對！";background:rgba(31,163,122,.88)}
+.clue.gone-foe::after{content:"被搶走";background:rgba(242,104,60,.9)}
+.clue.gone-p1::after{content:"玩家 1 拿走";background:rgba(31,163,122,.88)}
+.clue.gone-p2::after{content:"玩家 2 拿走";background:rgba(242,104,60,.9)}
+.tip{margin:10px 4px 0;color:var(--soft);font-size:.85rem;font-weight:700}
+
+/* 狀態列 */
+.status{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:14px;align-items:center}
+.bar{display:flex;align-items:center;gap:10px;min-width:0;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:6px 14px}
+.bar .lab{font-weight:900;font-size:.9rem;white-space:nowrap;letter-spacing:.04em}
+.track{flex:1;min-width:40px;height:14px;border-radius:999px;background:#EDE8E4;overflow:hidden;border:2px solid var(--ink)}
+.track i{display:block;height:100%;width:0;background:var(--foe);border-radius:999px}
+.bar.frozen .track i{background:var(--ice)}
+.bar.frozen{background:var(--ice-pale)}
+.combo{gap:8px}
+.combo .dots{display:flex;gap:6px}
+.combo .dots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);transition:background .2s,transform .2s}
+.combo .dots i.on{background:var(--sun);transform:scale(1.15)}
+
+/* 卡片 */
+.board{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px);
+  padding:clamp(10px,2.2vw,16px);background:var(--paper);border:4px solid var(--ink);border-radius:28px;
+  box-shadow:0 8px 0 rgba(53,80,138,.2);max-width:460px;margin-inline:auto;
+}
+.cell{
+  --c:var(--ink);aspect-ratio:1;position:relative;cursor:pointer;padding:0;
+  border-radius:20px;border:3px solid var(--line);background:var(--cell);color:var(--c);
+  font:700 clamp(2.2rem,9vw,4.2rem) var(--font-num);line-height:1;display:grid;place-items:center;
+  transition:transform .1s,background .2s,border-color .2s;
+}
+.cell:active{transform:scale(.94)}
+.cell .num{transition:opacity .2s}
+.cell.covered{background:var(--sun-pale);border-color:var(--sun-deep);cursor:default}
+.cell.covered .num{opacity:.28}
+.star{position:absolute;inset:14%;transform:scale(0);pointer-events:none;filter:drop-shadow(0 3px 0 var(--sun-deep))}
+.star i{display:block;width:100%;height:100%;background:var(--sun);clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 58%,80% 93%,50% 72%,20% 93%,31% 58%,2% 37%,38% 36%)}
+.cell.covered .star{transform:scale(1);animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+.cell.hint{animation:ring 1s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(122,92,250,0)}50%{box-shadow:0 0 0 8px rgba(122,92,250,.45)}}
+.cell.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cell.line{border-color:var(--grape);box-shadow:0 0 0 4px rgba(122,92,250,.4)}
+.say{
+  margin:16px auto 0;max-width:460px;min-height:3.4em;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px 16px;font-weight:700;
+}
+
+/* 小怪獸卡片 */
+.board.mini{max-width:none;gap:7px;padding:10px;border-radius:22px;border-color:var(--foe);box-shadow:0 6px 0 rgba(242,104,60,.25)}
+.board.mini .cell{border-radius:14px;border-width:2px;font-size:clamp(1.2rem,3.4vw,1.9rem);cursor:default;background:#FFF8F4;border-color:#F6C9B8;color:var(--ink)}
+.board.mini .cell:active{transform:none}
+.board.mini .cell.covered{background:var(--foe-pale);border-color:var(--foe)}
+.board.mini .star i{background:var(--foe)}
+.board.mini .star{filter:none}
+.board.mini .cell.line{border-color:var(--foe);box-shadow:0 0 0 3px rgba(242,104,60,.45)}
+
+@media (max-width:960px){
+  .stage{grid-template-columns:minmax(0,1fr);gap:18px}
+  .clues{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .clue{aspect-ratio:4/5}
+  .clue .expr{font-size:19cqw}
+  .clue .cmp{font-size:17cqw}
+  .clue .cmp b{font-size:23cqw}
+  .clue .pips svg{width:15cqw;height:15cqw}
+  .clue.gone-me::after,.clue.gone-foe::after,.clue.gone-p1::after,.clue.gone-p2::after{font-size:1.05rem;letter-spacing:.04em}
+  .board.mini{max-width:300px}
+  .stage:not(.two) .colfoe .colhead{max-width:300px;margin-inline:auto}
+}
+@media (max-width:520px){
+  .status{grid-template-columns:minmax(0,1fr)}
+  .bar .lab{font-size:.8rem}
+}
+
+/* 小班只有一張提示牌；中班有很多圖案和大數字 */
+.clue .expr.solo{font-size:36cqw;letter-spacing:0}
+.clue .pips.many{max-width:88cqw;gap:1.5cqw}
+.clue .pips.many svg{width:10cqw;height:10cqw}
+.clues.one{grid-template-columns:minmax(0,1fr)}
+.stage.two .clues.one{grid-template-columns:minmax(0,260px);justify-content:center}
+@media (max-width:960px){.clues.one{grid-template-columns:minmax(0,240px);justify-content:center}}
+@media (max-width:520px){
+  .seg.four{display:grid;grid-template-columns:repeat(2,1fr);border-radius:24px;width:100%}
+}
+/* 標題旁的連擊點與冰凍提示 */
+.colhead .hs{display:flex;align-items:center;gap:10px}
+.dots{display:inline-flex;gap:5px}
+.dots i{display:block;width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);transition:background .2s,transform .2s}
+.dots i.on{background:var(--sun);transform:scale(1.15)}
+.colhead .lk{color:var(--ice);font-weight:900}
+
+/* 兩人對戰：玩家 2 的卡片用珊瑚色，和玩家 1 分開 */
+.board.p2{border-color:var(--foe);box-shadow:0 8px 0 rgba(242,104,60,.25)}
+.board.p2 .cell.covered{background:var(--foe-pale);border-color:var(--foe)}
+.board.p2 .star i{background:var(--foe)}
+.board.p2 .star{filter:drop-shadow(0 3px 0 #B8431D)}
+.board.locked{background:var(--ice-pale);border-color:var(--ice);box-shadow:0 8px 0 rgba(59,163,235,.35)}
+.board.locked .cell{opacity:.7}
+#h1.p2{color:var(--foe)}
+.stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 26px}
+.stage.two .colclue{grid-column:1/-1}
+.stage.two .clues{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px;margin-inline:auto}
+.stage.two .clue{aspect-ratio:3/2}
+.stage.two .tip{text-align:center}
+.stage.two .colfoe .colhead{max-width:none}
+@media (max-width:640px){
+  .stage.two{grid-template-columns:minmax(0,1fr)}
+  .stage.two .clue{aspect-ratio:4/5}
+}
+</style>
+  <section class="stage" id="stage">
+    <div class="colclue">
+      <div class="colhead"><h2>提示牌</h2><span>點一下可以聽唸出來</span></div>
+      <div id="clues" class="clues"></div>
+      <p class="tip" id="tip">數一數、算一算，再到你的卡片上找答案。</p>
+      <div id="sayTwo"></div>
+    </div>
+
+    <div class="colmine">
+      <div class="status" id="status">
+        <div class="bar" id="foeBar"><span class="lab" id="foeLab">小怪獸思考中</span><div class="track"><i id="foeFill"></i></div></div>
+      </div>
+      <div class="colhead"><h2 id="h0">我的卡片</h2><div class="hs"><span class="lk" id="lk0" hidden></span><span class="dots" id="dots0"><i></i><i></i><i></i></span><span id="myCount">0 / 9 格</span></div></div>
+      <div id="board" class="board" aria-label="玩家 1 的賓果卡"></div>
+      <div id="sayOne"><p id="say" class="say" role="status" aria-live="polite"></p></div>
+    </div>
+
+    <div class="colfoe">
+      <img id="monsterImg" class="art monster" alt="小怪獸" hidden>
+      <div class="colhead"><h2 id="h1">小怪獸的卡片</h2><div class="hs"><span class="lk" id="lk1" hidden></span><span class="dots" id="dots1" hidden><i></i><i></i><i></i></span><span id="foeCount">0 / 9 格</span></div></div>
+      <div id="foeBoard" class="board mini" aria-label="玩家 2 的賓果卡"></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.overlay{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(37,48,107,.62);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  overflow:auto;
+}
+.overlay[hidden]{display:none}
+.panel{
+  width:min(480px,100%);background:var(--paper);border:4px solid var(--ink);border-radius:30px;
+  padding:26px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25);animation:rise .45s cubic-bezier(.3,1.5,.5,1);
+}
+@keyframes rise{0%{transform:scale(.75) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+.panel h2{margin:0;font-size:clamp(2rem,9vw,3rem);font-weight:900;line-height:1.15;letter-spacing:.06em;color:var(--grape)}
+.panel p{margin:8px 0 0;font-weight:700;font-size:1.05rem}
+.how{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:10px;text-align:left}
+.how li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-weight:700}
+.how b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);font:700 1.05rem var(--font-num)}
+.opts{display:grid;gap:10px;margin:0 0 20px}
+.optrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-weight:900}
+.stars{font-size:2.6rem;letter-spacing:.15em;color:var(--sun-deep);line-height:1.2;margin-top:6px}
+.stars .off{color:#D9DFEA}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 18px}
+.facts span{background:var(--cell);border:3px solid var(--line);border-radius:999px;padding:.2rem .9rem;font-weight:700;font-variant-numeric:tabular-nums}
+.big{
+  width:100%;min-height:64px;border-radius:22px;cursor:pointer;border:3px solid var(--ink);background:var(--sun);
+  font-size:1.4rem;font-weight:900;letter-spacing:.08em;box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s;
+}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.big.alt{background:var(--paper)}
+.btns{display:grid;gap:14px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+</style>
+<div id="intro" class="overlay">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="introT">
+    <img id="mascotImg" class="art mascot" alt="" hidden>
+    <h2 id="introT">數字賓果大對決</h2>
+    <ol class="how">
+      <li><b>1</b><span id="how1">看提示牌，算出答案</span></li>
+      <li><b>2</b><span id="how2">點自己卡片上的答案，蓋上星星</span></li>
+      <li><b>3</b><span id="how3">比小怪獸先連成一條線就贏！連續答對 3 題，小怪獸會被凍住</span></li>
+    </ol>
+    <div class="opts">
+      <div class="optrow"><span>怎麼玩</span>
+        <div class="seg" role="group" aria-label="玩法">
+          <button type="button" id="mdFoe" aria-pressed="true">跟小怪獸比</button>
+          <button type="button" id="mdTwo" aria-pressed="false">兩人對戰</button>
+        </div>
+      </div>
+      <div class="optrow"><span>難度</span>
+        <div class="seg four" role="group" aria-label="難度">
+          <button type="button" id="lvS" aria-pressed="false">小班 1–10</button>
+          <button type="button" id="lvM" aria-pressed="false">中班 1–20</button>
+          <button type="button" id="lvK" aria-pressed="true">大班 1–10</button>
+          <button type="button" id="lvG" aria-pressed="false">小一 1–20</button>
+        </div>
+      </div>
+      <div class="optrow" id="speedRow"><span>小怪獸速度</span>
+        <div class="seg" role="group" aria-label="小怪獸速度">
+          <button type="button" id="spSlow" aria-pressed="false">慢</button>
+          <button type="button" id="spMid" aria-pressed="true">中</button>
+          <button type="button" id="spFast" aria-pressed="false">快</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="go" class="big">開始挑戰</button>
+  </div>
+</div>
+<div id="end" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="endT">
+    <img id="endImg" class="art end" alt="" hidden>
+    <h2 id="endT">你贏了！</h2>
+    <div class="stars" id="endStars" aria-hidden="true"></div>
+    <p id="endMsg"></p>
+    <div class="facts" id="endFacts"></div>
+    <div class="btns">
+      <button type="button" id="again" class="big">再玩一次</button>
+      <button type="button" id="look" class="big alt">看看卡片</button>
+    </div>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+/* ===== 可愛外觀：糖果色、圓滾滾、貼紙感。疊在原本版面上，只改外觀不動排版 ===== */
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(circle at 10% 16%,#D6EDFF 0 90px,transparent 91px),
+                   radial-gradient(circle at 93% 8%,#E2F6EC 0 120px,transparent 121px),
+                   radial-gradient(circle at 90% 94%,#FFF0C2 0 110px,transparent 111px),
+                   radial-gradient(circle at 5% 90%,#E6E3FF 0 80px,transparent 81px),
+                   radial-gradient(#CDE5FA 2px,transparent 2.6px);
+  background-size:auto,auto,auto,auto,34px 34px;
+}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;display:block;opacity:.6;animation:drift 9s ease-in-out infinite}
+.sky .c{border-radius:50%}
+.sky .s{clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 58%,80% 93%,50% 72%,20% 93%,31% 58%,2% 37%,38% 36%)}
+@keyframes drift{50%{transform:translateY(-14px) rotate(8deg)}}
+.app{position:relative;z-index:1}
+
+.title h1{
+  display:block;width:fit-content;max-width:100%;font-family:var(--font-cute);font-weight:400;font-size:clamp(2rem,6.4vw,3.1rem);letter-spacing:.06em;
+  color:var(--blue);-webkit-text-stroke:8px #fff;paint-order:stroke fill;text-shadow:0 5px 0 rgba(53,80,138,.22);
+  animation:bob 3.2s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-.8deg)}}
+.title p{display:block;width:fit-content;max-width:100%;margin:10px 0 0;background:#fff;border-radius:999px;padding:.1rem 1rem;color:var(--soft);box-shadow:0 3px 0 var(--line)}
+
+.seg,.snd{border-color:#A9CFEF;box-shadow:0 4px 0 #D3E8F9}
+.seg button[aria-pressed="true"]{background:linear-gradient(#6CC3FF,#3FA2F2);color:#fff;box-shadow:0 3px 0 var(--blue-deep)}
+.snd[aria-pressed="false"]{background:#EEF3FA}
+@media (hover:hover){.seg button:hover,.snd:hover{transform:translateY(-2px)}}
+
+.colhead{flex-wrap:wrap}
+.colhead h2{white-space:nowrap;font-family:var(--font-cute);font-weight:400;font-size:1.25rem;background:#fff;border-radius:999px;padding:.1rem .95rem;box-shadow:0 3px 0 var(--line)}
+
+.clue{border-color:var(--cb,#5BB8FF);box-shadow:0 6px 0 var(--cs,#BFE2FF);transform:rotate(var(--rot,0deg));transition:opacity .25s,transform .15s}
+.clue:nth-child(1){--cb:#5BB8FF;--cs:#BFE2FF;--rot:-2deg}
+.clue:nth-child(2){--cb:#FFC94D;--cs:#FFE8A8;--rot:1.5deg}
+.clue:nth-child(3){--cb:#4FD1A5;--cs:#BDEFDD;--rot:-1deg}
+.clue:active{transform:rotate(var(--rot,0deg)) scale(.96)}
+.clue.empty{border-color:#C9DDF0;transform:none}
+.clue .face{border-radius:12px;background:radial-gradient(#E4EFFA 1.5px,transparent 2px) 0 0/16px 16px}
+@media (hover:hover){.clue:not(.empty):hover{transform:rotate(var(--rot,0deg)) translateY(-5px)}}
+
+.board{border-color:#9CD3FF;border-radius:36px;box-shadow:0 8px 0 #CDE8FF}
+.cell{
+  border-radius:24px;text-shadow:0 3px 0 #fff;
+  background:var(--cell);background:color-mix(in srgb,var(--c) 11%,#fff);
+  border-color:var(--line);border-color:color-mix(in srgb,var(--c) 30%,#fff);
+}
+@media (hover:hover){.cell:not(.covered):hover{transform:translateY(-3px) rotate(-2deg)}}
+.cell.covered .star{animation:pop .4s cubic-bezier(.3,1.7,.5,1),twinkle 2.4s ease-in-out .5s infinite}
+@keyframes twinkle{50%{transform:scale(1.08) rotate(6deg)}}
+.cell.covered .num{opacity:.12}
+
+.say{position:relative;margin-top:22px;border-color:#9CD3FF;border-radius:26px;box-shadow:0 4px 0 #CDE8FF}
+.say::before{content:"";position:absolute;top:-11px;left:36px;width:18px;height:18px;background:#fff;border-left:3px solid #9CD3FF;border-top:3px solid #9CD3FF;border-radius:6px 0 0 0;transform:rotate(45deg)}
+
+.bar{border-color:#FFC4B0;box-shadow:0 3px 0 #FFE0D5}
+.track{border-color:#FFC4B0;background:#FFF1EA}
+.track i{background:repeating-linear-gradient(45deg,#FF7A59 0 10px,#FF9A7E 10px 20px)}
+.bar.frozen{border-color:#9ED5F7;box-shadow:0 3px 0 #CBE8FB}
+.bar.frozen .track{border-color:#9ED5F7}
+.bar.frozen .track i{background:repeating-linear-gradient(45deg,#4FB4F5 0 10px,#7CC8F8 10px 20px)}
+.dots i{border-color:#A9CFEF}
+
+.overlay{background:rgba(53,80,138,.45)}
+.panel{border-color:#9CD3FF;border-radius:40px;box-shadow:0 10px 0 #CDE8FF,0 26px 40px rgba(53,80,138,.25)}
+.panel h2{font-family:var(--font-cute);font-weight:400;-webkit-text-stroke:7px #fff;paint-order:stroke fill;text-shadow:0 4px 0 rgba(53,80,138,.22)}
+#introT{color:var(--blue)}
+.how li:nth-child(1) b{background:#FFD66B}
+.how li:nth-child(2) b{background:#9BD3FF}
+.how li:nth-child(3) b{background:#8FE3C2}
+.opts .optrow>span{font-family:var(--font-cute);font-weight:400}
+.facts span{border-color:var(--line);background:var(--cell)}
+.big{background:linear-gradient(#FFD964,#FFBE2E);border-color:#B97A12;box-shadow:0 7px 0 #B97A12;color:#5A3A00}
+.big:active{box-shadow:0 2px 0 #B97A12}
+.big.alt{background:#fff;border-color:#A9CFEF;box-shadow:0 7px 0 #CFE4F6;color:var(--ink)}
+.big.alt:active{box-shadow:0 2px 0 #CFE4F6}
+#go{animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03)}}
+
+.art{display:block;max-width:100%;height:auto}
+.art.monster{width:min(150px,50%);margin:0 auto 10px}
+.art.mascot{width:min(150px,45%);margin:0 auto 8px}
+.art.end{width:min(170px,50%);margin:0 auto 6px;border-radius:22px}
+.art.monster{animation:bob 3.2s ease-in-out infinite}
+.art.monster.frozen{animation:none;filter:grayscale(.45) brightness(1.12) drop-shadow(0 0 10px #7CC8F8)}
+</style>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id)};
+  var LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var SUITS=[{id:'heart',red:true},{id:'diamond',red:true},{id:'spade',red:false},{id:'club',red:false}];
+  var level='k', mode='foe', speedMs=6000, soundOn=true, gen=0, S={};
+  var hintOn=false;
+  /* 插圖：把 ChatGPT 畫好的透明背景 PNG 放進 art/ 資料夾（mascot、monster、win、lose），頁面會自動顯示；沒有的圖就不顯示 */
+  var ART={mascot:false,monster:false,win:false,lose:false};
+  function showArt(id,k,on){
+    var im=$(id);
+    if(on&&ART[k]){ if(im.getAttribute('src')!=='art/'+k+'.png') im.src='art/'+k+'.png'; im.hidden=false; } else im.hidden=true;
+  }
+  function refreshArt(){ if(!S||!S.max) return; showArt('mascotImg','mascot',true); showArt('monsterImg','monster',mode!=='two'); }
+  ['mascot','monster','win','lose'].forEach(function(k){
+    var im=new Image(); im.onload=function(){ART[k]=true; refreshArt();}; im.onerror=function(){}; im.src='art/'+k+'.png';
+  });
+
+  /* 小班的小怪獸比其他級別再慢 1.8 倍 */
+  function pace(){return speedMs*(level==='s'?1.8:1);}
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var NUM_PAL=['#2F7DE1','#2FA46A','#E9780F','#0E9AA7','#6A5AE0','#E5484D','#9A8200','#3A4FC4'];
+  function numColor(n){return NUM_PAL[(n-1)%8];}
+  function svgSuit(id){return '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-'+id+'"/></svg>';}
+
+  /* ---------- 聲音 ---------- */
+  var ac=null;
+  function ctx(){
+    try{ if(!ac){var C=window.AudioContext||window.webkitAudioContext; if(C) ac=new C();} if(ac&&ac.state==='suspended') ac.resume(); }catch(e){}
+    return ac;
+  }
+  function tone(f,t0,d,type,vol){
+    if(!soundOn) return; var a=ctx(); if(!a) return;
+    try{
+      var o=a.createOscillator(), g=a.createGain(), s=a.currentTime+t0;
+      o.type=type||'sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(vol||.18,s+.02); g.gain.exponentialRampToValueAtTime(0.0001,s+d);
+      o.connect(g); g.connect(a.destination); o.start(s); o.stop(s+d+.05);
+    }catch(e){}
+  }
+  var sfx={
+    good:function(){tone(660,0,.12,'sine');tone(880,.1,.22,'sine');},
+    nope:function(){tone(240,0,.2,'triangle',.13);},
+    steal:function(){tone(300,0,.12,'square',.07);tone(200,.1,.2,'square',.07);},
+    freeze:function(){[1175,1568,1976,2349].forEach(function(f,i){tone(f,i*.07,.2,'sine',.12);});},
+    win:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,i*.11,.26,'triangle',.2);});},
+    lose:function(){[392,330,262].forEach(function(f,i){tone(f,i*.18,.3,'triangle',.15);});}
+  };
+  function speak(text){
+    if(!soundOn||!('speechSynthesis' in window)) return;
+    try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='zh-TW'; u.rate=.9; speechSynthesis.speak(u); }catch(e){}
+  }
+
+  /* ---------- 提示牌 ---------- */
+  function pipsHTML(n,suit){
+    var s='';for(var i=0;i<n;i++) s+=svgSuit(suit.id);
+    return '<div class="pips'+(n>10?' many':'')+'">'+s+'</div>';
+  }
+  function makeClue(ans,suit){
+    var max=S.max, opts=[];
+    if(level==='s'){
+      opts.push('pips');
+    }else if(level==='m'){
+      opts.push('pips','numeral');
+    }else if(level==='k'){
+      opts.push('pips','pips');
+      if(ans>=2) opts.push('add','add','plus');
+      if(ans<=max-1) opts.push('minus');
+    }else{
+      if(ans>=2) opts.push('add','add','plus');
+      if(ans<=max-1) opts.push('sub','sub','minus');
+      if(ans<=9) opts.push('ten');
+      if(ans>=11) opts.push('tenplus');
+      if(ans>=2&&ans%2===0) opts.push('dbl');
+    }
+    var kind=pick(opts), a, b, k;
+    switch(kind){
+      case 'pips': return {html:pipsHTML(ans,suit), say:'數一數，有幾個圖案'};
+      case 'numeral': return {html:'<div class="expr solo">'+ans+'</div>', say:'數字 '+ans};
+      case 'add': a=rnd(1,ans-1); b=ans-a; return {html:'<div class="expr">'+a+' + '+b+'</div>', say:a+' 加 '+b};
+      case 'dbl': a=ans/2; return {html:'<div class="expr">'+a+' + '+a+'</div>', say:a+' 加 '+a};
+      case 'tenplus': k=ans-10; return {html:'<div class="expr">10 + '+k+'</div>', say:'10 加 '+k};
+      case 'sub': a=rnd(ans+1,max); b=a-ans; return {html:'<div class="expr">'+a+' − '+b+'</div>', say:a+' 減 '+b};
+      case 'ten': a=10-ans; return {html:'<div class="expr">'+a+' + <em>?</em> = 10</div>', say:a+' 加幾等於 10'};
+      case 'plus': k=(level==='k')?1:rnd(1,Math.min(3,ans-1)); a=ans-k;
+        return {html:'<div class="cmp">比 <b>'+a+'</b><br>多 <b>'+k+'</b></div>', say:'比 '+a+' 多 '+k};
+      case 'minus': k=(level==='k')?1:rnd(1,Math.min(3,max-ans)); a=ans+k;
+        return {html:'<div class="cmp">比 <b>'+a+'</b><br>少 <b>'+k+'</b></div>', say:'比 '+a+' 少 '+k};
+    }
+  }
+  function onTableAnswers(){var o={};S.slots.forEach(function(s){if(s)o[s.ans]=true;});return o;}
+  function spawnAnswer(){
+    var on=onTableAnswers(), P=[], M=[], all=[], countP=0, needM=true;
+    S.my.forEach(function(n,i){ if(!S.myCov[i]&&!on[n]) P.push(n); });
+    S.foe.forEach(function(n,i){ if(!S.foeCov[i]&&!on[n]) M.push(n); });
+    for(var n=1;n<=S.max;n++) if(!on[n]) all.push(n);
+    S.slots.forEach(function(s){
+      if(!s) return;
+      var mi=S.my.indexOf(s.ans), fi=S.foe.indexOf(s.ans);
+      if(mi>=0&&!S.myCov[mi]) countP++;
+      if(fi>=0&&!S.foeCov[fi]) needM=false;
+    });
+    var src;
+    if(S.n===1) src=(mode==='two')?P.concat(M):P;
+    else if(countP<(mode==='two'?1:2)&&P.length) src=P;
+    else if(needM&&M.length) src=M;
+    else { src=P.concat(M); }
+    if(!src.length) src=all;
+    return pick(src);
+  }
+  function makeSlot(){
+    var ans=spawnAnswer(), suit=pick(SUITS);
+    var c=makeClue(ans,suit);
+    return {ans:ans,suit:suit,html:c.html,say:c.say};
+  }
+  function clueEl(i){return $('clues').children[i];}
+  function renderClue(i,deal){
+    var el=clueEl(i), s=S.slots[i];
+    el.className='clue'; el.removeAttribute('aria-label');
+    if(!s){el.classList.add('empty'); el.innerHTML=''; el.setAttribute('aria-label','等待新提示牌'); return;}
+    el.style.setProperty('--sc',s.suit.red?'var(--red)':'var(--ink)');
+    el.innerHTML='<div class="face"><span class="corner tl">'+svgSuit(s.suit.id)+'</span>'+s.html+'<span class="corner br">'+svgSuit(s.suit.id)+'</span></div>';
+    el.setAttribute('aria-label','提示牌：'+s.say);
+    if(deal){ void el.offsetWidth; el.classList.add('deal'); }
+  }
+  function buildClueEls(){
+    var box=$('clues'); box.innerHTML=''; box.className='clues'+(S.n===1?' one':'');
+    for(var i=0;i<S.n;i++){
+      (function(i){
+        var b=document.createElement('button'); b.type='button'; b.className='clue empty';
+        b.addEventListener('click',function(){ctx(); var s=S.slots[i]; if(s) speak(s.say);});
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function slotByAns(n){for(var i=0;i<S.n;i++){if(S.slots[i]&&S.slots[i].ans===n) return i;}return -1;}
+  function takeSlot(i,by){
+    var g=gen, el=clueEl(i);
+    S.slots[i]=null; el.classList.add('gone-'+by);
+    setTimeout(function(){
+      if(g!==gen||S.over) return;
+      S.slots[i]=makeSlot(); renderClue(i,true);
+    },700);
+  }
+
+  /* ---------- 卡片 ---------- */
+  function nine(max){var a=[];for(var n=1;n<=max;n++)a.push(n);return shuffle(a).slice(0,9);}
+  function myEl(i){return $('board').children[i];}
+  function foeEl(i){return $('foeBoard').children[i];}
+  function renderBoards(){
+    var b=$('board'), f=$('foeBoard'); b.innerHTML=''; f.innerHTML='';
+    f.className='board '+(mode==='two'?'p2':'mini'); b.className='board';
+    S.my.forEach(function(n,i){
+      var c=document.createElement('button'); c.type='button'; c.className='cell'; c.style.setProperty('--c',numColor(n));
+      c.setAttribute('aria-label','數字 '+n);
+      c.innerHTML='<span class="num">'+n+'</span><span class="star" aria-hidden="true"><i></i></span>';
+      c.addEventListener('click',function(){onCell(0,i);});
+      b.appendChild(c);
+    });
+    S.foe.forEach(function(n,i){
+      var c;
+      if(mode==='two'){
+        c=document.createElement('button'); c.type='button'; c.className='cell'; c.style.setProperty('--c',numColor(n));
+        c.setAttribute('aria-label','數字 '+n);
+        c.addEventListener('click',function(){onCell(1,i);});
+      }else{ c=document.createElement('div'); c.className='cell'; }
+      c.innerHTML='<span class="num">'+n+'</span><span class="star" aria-hidden="true"><i></i></span>';
+      f.appendChild(c);
+    });
+  }
+  function doneLines(cov){return LINES.filter(function(l){return l.every(function(i){return cov[i];});});}
+  function count(a){return a.filter(Boolean).length;}
+  function say(t){$('say').textContent=t;}
+  function updateStatus(){
+    $('myCount').textContent=count(S.myCov)+' / 9 格';
+    $('foeCount').textContent=count(S.foeCov)+' / 9 格';
+    for(var p=0;p<2;p++){ var d=$('dots'+p).children; for(var i=0;i<3;i++) d[i].classList.toggle('on',i<S.combo[p]); }
+    updateLocks();
+  }
+  function updateLocks(){
+    for(var p=0;p<2;p++){
+      var on=S.lock[p]>0, lk=$('lk'+p);
+      lk.hidden=!on; if(on) lk.textContent='冰凍 '+(S.lock[p]/1000).toFixed(1)+' 秒';
+      (p?$('foeBoard'):$('board')).classList.toggle('locked',on);
+    }
+  }
+  function updateFoeBar(){
+    var bar=$('foeBar'), fill=$('foeFill'), lab=$('foeLab');
+    $('monsterImg').classList.toggle('frozen',S.freeze>0);
+    if(S.freeze>0){ bar.classList.add('frozen'); lab.textContent='冰凍中 '+Math.ceil(S.freeze/1000)+' 秒'; fill.style.width=(S.freeze/5000*100)+'%'; }
+    else{ bar.classList.remove('frozen'); lab.textContent='小怪獸思考中'; fill.style.width=Math.min(100,S.foeProg/S.foeNeed*100)+'%'; }
+  }
+  function clearHint(){
+    hintOn=false;
+    [$('board'),$('foeBoard')].forEach(function(bd){
+      Array.prototype.forEach.call(bd.children,function(c){c.classList.remove('hint');});
+    });
+  }
+  function showHint(){
+    for(var p=0;p<(mode==='two'?2:1);p++){
+      for(var i=0;i<9;i++){
+        if(!cov(p)[i]&&slotByAns(nums(p)[i])>=0){ cellEl(p,i).classList.add('hint'); hintOn=true; break; }
+      }
+    }
+  }
+  function wiggle(el){el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');}
+
+  /* ---------- 玩家操作（p=0 左／我，p=1 右／玩家 2） ---------- */
+  function nums(p){return p?S.foe:S.my;}
+  function cov(p){return p?S.foeCov:S.myCov;}
+  function cellEl(p,i){return (p?$('foeBoard'):$('board')).children[i];}
+  function onCell(p,i){
+    ctx();
+    if(!S.running||S.over||cov(p)[i]) return;
+    var el=cellEl(p,i);
+    if(S.lock[p]>0){ wiggle(el); sfx.nope(); say('冰凍中，等一下再點！'); return; }
+    S.idle=0; clearHint();
+    var n=nums(p)[i], si=slotByAns(n), two=(mode==='two');
+    var who=two?(p?'p2':'p1'):'me', name=p?'玩家 2':'玩家 1';
+    if(si<0){
+      wiggle(el); sfx.nope();
+      if(S.elapsed-(S.taken[n]===undefined?-99999:S.taken[n])<900){ say('慢了一步，這張提示牌剛被拿走了！'); return; }
+      S.wr[p]++; S.combo[p]=0;
+      if(two){ S.lock[p]=1500; say(name+' 答錯了，冰凍 1.5 秒！'); }
+      else if(level==='s'){ say('不是這個喔，再數一數！'); }
+      else{ S.foeProg=Math.max(S.foeProg,S.foeNeed-1200); say('這格不是任何一張提示牌的答案，小怪獸加速了！'); }
+      updateStatus(); return;
+    }
+    cov(p)[i]=true; S.sv[p]++; S.taken[n]=S.elapsed;
+    el.classList.add('covered'); el.setAttribute('aria-label','數字 '+n+'，已蓋好');
+    takeSlot(si,who); sfx.good(); S.combo[p]++;
+    if(S.combo[p]>=3){
+      S.combo[p]=0; sfx.freeze();
+      if(two){ S.lock[1-p]=3000; say(name+' 連續答對 3 題！對手被凍住 3 秒！'); }
+      else{ S.freeze=5000; say('連續答對 3 題！小怪獸被凍住 5 秒，趕快衝！'); }
+    }else if(two){
+      say(name+' 搶到了！'+(S.combo[p]===2?' 再對一題就能凍住對手！':''));
+    }else{
+      say(pick(['答對了！','好厲害！','你找到了！','算得真快！','太棒了！','你好聰明！'])+(S.combo[p]===2?' 再對一題就能凍住小怪獸！':''));
+    }
+    updateStatus(); updateFoeBar();
+    var lines=doneLines(cov(p));
+    if(lines.length) finish(p?'foe':'me',lines[0]);
+  }
+
+  /* ---------- 小怪獸 ---------- */
+  function foeMove(){
+    var cand=[];
+    S.slots.forEach(function(s,si){
+      if(!s) return; var fi=S.foe.indexOf(s.ans);
+      if(fi>=0&&!S.foeCov[fi]){
+        var best=0; LINES.forEach(function(l){ if(l.indexOf(fi)>=0){var c=l.filter(function(k){return S.foeCov[k];}).length; if(c>best)best=c;} });
+        cand.push({fi:fi,si:si,score:best+Math.random()*.9});
+      }
+    });
+    if(!cand.length){ S.foeProg=S.foeNeed*0.7; return; }
+    cand.sort(function(a,b){return b.score-a.score;});
+    var c=cand[0];
+    S.foeCov[c.fi]=true; foeEl(c.fi).classList.add('covered');
+    takeSlot(c.si,'foe'); sfx.steal();
+    S.foeProg=0; S.foeNeed=pace()*(0.75+Math.random()*0.5);
+    S.combo[0]=0; S.taken[S.foe[c.fi]]=S.elapsed; say('小怪獸搶走了一張提示牌！'); updateStatus();
+    var lines=doneLines(S.foeCov);
+    if(lines.length) finish('foe',lines[0]);
+  }
+
+  /* ---------- 主迴圈 ---------- */
+  var last=0;
+  setInterval(function(){
+    var now=performance.now(), dt=Math.min(now-last,250); last=now;
+    if(!S.running||S.over||document.hidden) return;
+    S.elapsed+=dt; S.idle+=dt;
+    if(mode==='two'){
+      for(var p=0;p<2;p++) if(S.lock[p]>0) S.lock[p]=Math.max(0,S.lock[p]-dt);
+      updateLocks();
+    }else{
+      if(S.freeze>0){ S.freeze=Math.max(0,S.freeze-dt); if(S.freeze===0) say('冰凍結束，小怪獸又動起來了！'); }
+      else{ S.foeProg+=dt; if(S.foeProg>=S.foeNeed) foeMove(); }
+      updateFoeBar();
+    }
+    if(S.idle>9000&&!hintOn&&!S.over) showHint();
+  },100);
+
+  /* ---------- 結束 ---------- */
+  function finish(who,line){
+    S.over=true; S.running=false; clearHint();
+    var cells=(who==='me')?myEl:foeEl;
+    line.forEach(function(i){cells(i).classList.add('line');});
+    var win=(who==='me'), sec=Math.round(S.elapsed/1000);
+    if(mode==='two'){
+      var nm=win?'玩家 1':'玩家 2';
+      $('endT').textContent=nm+' 贏了！';
+      $('endT').style.color=win?'var(--grape)':'var(--foe)';
+      $('endStars').innerHTML='';
+      $('endMsg').textContent='兩位都好厲害，再比一場吧！';
+      $('endFacts').innerHTML='<span>玩家 1 解開 '+S.sv[0]+' 題</span><span>玩家 2 解開 '+S.sv[1]+' 題</span><span>用了 '+sec+' 秒</span>';
+      sfx.win(); confetti(); setTimeout(function(){speak(nm+' 贏了');},350);
+    }else{
+      var stars=win?(S.wr[0]===0?3:(S.wr[0]<=2?2:1)):0;
+      $('endT').textContent=win?'你贏了！':'小怪獸贏了';
+      $('endT').style.color=win?'var(--grape)':'var(--foe)';
+      var st=''; for(var i=0;i<3;i++) st+=(i<stars?'<span>★</span>':'<span class="off">★</span>');
+      $('endStars').innerHTML=win?st:'';
+      $('endMsg').textContent=win?(S.wr[0]===0?'一題都沒錯，太完美了！':'你比小怪獸先連成一條線！'):'差一點點，再挑戰一次一定可以！';
+      $('endFacts').innerHTML='<span>解開 '+S.sv[0]+' 題</span><span>答錯 '+S.wr[0]+' 次</span><span>用了 '+sec+' 秒</span>';
+      if(win){ sfx.win(); confetti(); setTimeout(function(){speak('你贏了');},350); }
+      else{ sfx.lose(); setTimeout(function(){speak('再試一次');},300); }
+    }
+    showArt('endImg',(mode==='two'||win)?'win':'lose',true);
+    setTimeout(function(){ if(S.over) $('end').hidden=false; },900);
+    updateStatus();
+  }
+
+  function newGame(){
+    gen++;
+    var max=(level==='s'||level==='k')?10:20, two=(mode==='two'), mine=nine(max);
+    S={max:max,n:(level==='s'?1:3),my:mine,foe:(level==='s'?shuffle(mine.slice()):nine(max)),myCov:[],foeCov:[],slots:[],
+       combo:[0,0],lock:[0,0],sv:[0,0],wr:[0,0],taken:{},
+       freeze:0,foeProg:0,foeNeed:pace()*1.3,running:false,over:false,elapsed:0,idle:0};
+    for(var i=0;i<9;i++){S.myCov.push(false);S.foeCov.push(false);}
+    hintOn=false;
+    $('stage').className='stage'+(two?' two':'');
+    $('status').hidden=two;
+    $('speedRow').hidden=two;
+    $('dots1').hidden=!two;
+    $('h0').textContent=two?'玩家 1':'我的卡片';
+    $('h1').textContent=two?'玩家 2':'小怪獸的卡片';
+    $('h1').className=two?'p2':'';
+    $('sub').textContent=two?'兩個人搶提示牌，先連成一條線的人贏！':'解開提示牌，比小怪獸先連成一條線！';
+    $('how2').textContent=two?'搶先點自己卡片上的答案，提示牌就歸你':'點自己卡片上的答案，蓋上星星';
+    $('how3').textContent=two?'先連成一條線的人贏！連續答對 3 題，對手被凍住 3 秒；亂點會被凍住 1.5 秒':'比小怪獸先連成一條線就贏！連續答對 3 題，小怪獸會被凍住';
+    $('how1').textContent=(level==='s')?'看提示牌，數一數有幾個圖案':(level==='m')?'看提示牌，數一數圖案或認一認數字':'看提示牌，算出答案';
+    $('tip').textContent=two?'看提示牌，搶先點自己卡片上的答案！':(level==='s')?'數一數有幾個，再到你的卡片上找這個數字。':(level==='m')?'數一數或認一認，再到你的卡片上找答案。':'數一數、算一算，再到你的卡片上找答案。';
+    (two?$('sayTwo'):$('sayOne')).appendChild($('say'));
+    refreshArt();
+    buildClueEls(); renderBoards();
+    for(var j=0;j<S.n;j++){S.slots[j]=makeSlot(); renderClue(j,false);}
+    updateStatus(); updateFoeBar();
+    $('end').hidden=true; $('intro').hidden=false;
+    say('準備好了就按「開始挑戰」！');
+  }
+  function start(){
+    ctx(); $('intro').hidden=true; S.running=true; last=performance.now();
+    say(mode==='two'?'搶先點自己卡片上的答案！':'解開提示牌，點自己卡片上的答案！');
+  }
+
+  /* ---------- 彩帶 ---------- */
+  var cv=$('fx'), g2=cv.getContext('2d'), parts=[], raf=0;
+  function fit(){var r=window.devicePixelRatio||1;cv.width=Math.floor(innerWidth*r);cv.height=Math.floor(innerHeight*r);g2.setTransform(r,0,0,r,0,0);}
+  function step(){
+    g2.clearRect(0,0,innerWidth,innerHeight);
+    parts.forEach(function(p){
+      p.vy+=.45; p.vx*=.992; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+      g2.save(); g2.translate(p.x,p.y); g2.rotate(p.r); g2.fillStyle=p.c; g2.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6); g2.restore();
+    });
+    parts=parts.filter(function(p){return p.y<innerHeight+20&&p.life<220;});
+    if(parts.length) raf=requestAnimationFrame(step); else g2.clearRect(0,0,innerWidth,innerHeight);
+  }
+  function confetti(){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    fit(); var cols=['#FFCB47','#4DB2FF','#6FD6B0','#8E8BFF','#FF9A6B','#FFFFFF']; parts=[];
+    for(var i=0;i<140;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.3,y:innerHeight*.45,vx:(Math.random()-.5)*15,vy:-Math.random()*17-4,s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:pick(cols),life:0});
+    cancelAnimationFrame(raf); step();
+  }
+
+  /* ---------- 按鈕 ---------- */
+  function setPressed(ids,on){ids.forEach(function(id){$(id).setAttribute('aria-pressed',String(id===on));});}
+  function setLevel(l,id){
+    level=l; setPressed(['lvS','lvM','lvK','lvG'],id);
+    if(l==='s'){speedMs=9000; setPressed(['spSlow','spMid','spFast'],'spSlow');}
+    newGame();
+  }
+  $('lvS').addEventListener('click',function(){setLevel('s','lvS');});
+  $('lvM').addEventListener('click',function(){setLevel('m','lvM');});
+  $('lvK').addEventListener('click',function(){setLevel('k','lvK');});
+  $('lvG').addEventListener('click',function(){setLevel('g','lvG');});
+  $('spSlow').addEventListener('click',function(){speedMs=9000;setPressed(['spSlow','spMid','spFast'],'spSlow');newGame();});
+  $('spMid').addEventListener('click',function(){speedMs=6000;setPressed(['spSlow','spMid','spFast'],'spMid');newGame();});
+  $('spFast').addEventListener('click',function(){speedMs=4000;setPressed(['spSlow','spMid','spFast'],'spFast');newGame();});
+  $('mdFoe').addEventListener('click',function(){mode='foe';setPressed(['mdFoe','mdTwo'],'mdFoe');newGame();});
+  $('mdTwo').addEventListener('click',function(){mode='two';setPressed(['mdFoe','mdTwo'],'mdTwo');newGame();});
+  $('snd').addEventListener('click',function(){
+    soundOn=!soundOn; this.setAttribute('aria-pressed',String(soundOn)); this.textContent='聲音：'+(soundOn?'開':'關');
+    if(!soundOn){try{speechSynthesis.cancel();}catch(e){}}else{sfx.good();}
+  });
+  $('go').addEventListener('click',start);
+  $('reset').addEventListener('click',function(){ctx();newGame();});
+  $('again').addEventListener('click',function(){ctx();newGame();});
+  $('look').addEventListener('click',function(){$('end').hidden=true;});
+
+  newGame();
+})();
+</script>
+</body>
+</html>
