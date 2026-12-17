@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>小鎮英文</title>
-<meta name="claude:search" content="小鎮英文：繁體中文的英文單字練習 App。分成級和集，每集 5 個字和一篇小故事，過關就點亮小鎮地圖上的房子。有手繪繪本插圖的單字卡、真人感發音、看圖選字、聽音選圖、拼字、句子填空與重組、換字說、跟讀打分數、小故事，並依照遺忘時間自動安排複習。">
+<meta name="claude:search" content="小鎮英文：繁體中文的英文單字練習 App。分成級和集，有情境說說看和句型練習，每集 5 個字和一篇小故事，過關就點亮小鎮地圖上的房子。有手繪繪本插圖的單字卡、真人感發音、看圖選字、聽音選圖、拼字、句子填空與重組、換字說、跟讀打分數、小故事，並依照遺忘時間自動安排複習。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F3EBD8,#1E2219);--card:light-dark(#FFFCF4,#2A2F23);--ink:light-dark(#362F22,#F2ECDC);--sub:light-dark(#645945,#C4BBA4);--line:light-dark(#DDD0B2,#454B3A);--g:light-dark(#48693B,#8DB57A);--ong:light-dark(#fff,#182012);--soft:light-dark(#E4EAD2,#36422C);--r:light-dark(#A4481A,#F0A06E);--rs:light-dark(#F8E0CF,#4C3121)}
@@ -73,6 +73,7 @@ bake:['*bake','beɪk'],arrange:['ar·*range','əˈreɪndʒ'],customer:['*cus·to
 accident:['*ac·ci·dent','ˈæksədənt'],apologize:['a·*pol·o·gize','əˈpɑːlədʒaɪz'],repair:['re·*pair','rɪˈpɛr'],blanket:['*blan·ket','ˈblæŋkɪt'],comfortable:['*com·fort·a·ble','ˈkʌmftɚbəl'],
 adventure:['ad·*ven·ture','ədˈvɛntʃɚ'],collect:['col·*lect','kəˈlɛkt'],brave:['*brave','breɪv'],protect:['pro·*tect','prəˈtɛkt'],celebrate:['*cel·e·brate','ˈsɛləbreɪt']};
 const phon=w=>{const p=PH[w];if(!p)return'';return `<p class="ph"><span class="en syl">${p[0].split('·').map(x=>x[0]==='*'?`<b>${x.slice(1)}</b>`:x).join('<i>·</i>')}</span><span class="ipa">/${p[1]}/</span></p>`+(w==='comfortable'?'<p class="sub">口語常唸成三個音節：COMF-ter-ble</p>':'')};
+const SIT={"borrow": ["你忘了帶筆，想跟同事借一支。", ["Can I borrow your pen?", "May I borrow your pen?", "Could I borrow your pen?"]], "forget": ["出門前，提醒家人別忘了帶鑰匙。", ["Don't forget your keys.", "Don't forget the keys.", "Don't forget to bring your keys."]], "neighbor": ["跟朋友介紹：隔壁的爺爺人很好。", ["My neighbor is very kind.", "My neighbor is kind.", "My neighbor is so kind."]], "invite": ["你想邀請朋友來家裡吃晚餐。", ["Can I invite you to dinner?", "I want to invite you to dinner.", "I'd like to invite you to dinner."]], "decide": ["朋友問你午餐想吃什麼，你還決定不了。", ["I can't decide.", "I can't decide what to eat.", "I cannot decide."]], "bake": ["告訴朋友，你星期天要烤蛋糕。", ["I will bake a cake on Sunday.", "I'm going to bake a cake on Sunday.", "I want to bake a cake on Sunday."]], "arrange": ["請大家把椅子排好。", ["Please arrange the chairs.", "Can you arrange the chairs?", "Let's arrange the chairs."]], "customer": ["跟店長說：有一位客人在等。", ["A customer is waiting.", "There is a customer waiting.", "The customer is waiting."]], "choose": ["朋友看著兩個蛋糕，你請他選一個。", ["You can choose one.", "Please choose one.", "Choose one, please."]], "delicious": ["稱讚媽媽煮的湯很好喝。", ["This soup is delicious.", "The soup is delicious.", "Your soup is delicious."]], "accident": ["你遲到了，跟老闆說你發生了一個小意外。", ["Sorry, I had a small accident.", "I had a small accident.", "I had an accident."]], "apologize": ["你打破了同事的杯子，想向她道歉。", ["I want to apologize.", "I apologize.", "I want to apologize to you."]], "repair": ["請師傅幫你修腳踏車。", ["Can you repair my bike?", "Could you repair my bike?", "Please repair my bike."]], "blanket": ["晚上很冷，跟家人要一條毛毯。", ["Can I have a blanket?", "May I have a blanket?", "I need a blanket."]], "comfortable": ["試坐新沙發，說它很舒服。", ["This sofa is very comfortable.", "This sofa is comfortable.", "It is very comfortable."]], "adventure": ["跟朋友說，你想去山上冒險。", ["I want an adventure in the mountains.", "I want to go on an adventure in the mountains.", "Let's go on an adventure in the mountains."]], "collect": ["跟朋友說，你喜歡收集郵票。", ["I like to collect stamps.", "I collect stamps.", "I like collecting stamps."]], "brave": ["小朋友打完針沒有哭，稱讚他很勇敢。", ["You are very brave.", "You are brave.", "You're so brave."]], "protect": ["說我們應該保護動物。", ["We should protect animals.", "We should protect the animals.", "We need to protect animals."]], "celebrate": ["今天是朋友生日，提議一起慶祝。", ["Let's celebrate your birthday.", "Let's celebrate your birthday together.", "We can celebrate your birthday."]]};const PAT=[["Can I + 動作？", "我可以……嗎？用來客氣地問可不可以做某件事。", [["Can I borrow your pen?", "我可以借你的筆嗎？"], ["Can I invite you to dinner?", "我可以邀你吃晚餐嗎？"], ["Can I sit here?", "我可以坐這裡嗎？"]]], ["This + 東西 + is + 形容詞.", "這個……很……。用來描述或稱讚眼前的東西。", [["This soup is delicious.", "這湯很好喝。"], ["This bread is warm.", "這麵包是熱的。"], ["This cake is sweet.", "這蛋糕很甜。"]]], ["Can you + 動作？", "你可以幫我……嗎？用來請別人幫忙。", [["Can you repair my bike?", "你可以修我的腳踏車嗎？"], ["Can you help me?", "你可以幫我嗎？"], ["Can you open the door?", "你可以開門嗎？"]]], ["Let's + 動作.", "我們來……吧。用來提議大家一起做。", [["Let's celebrate!", "我們來慶祝吧！"], ["Let's go on an adventure.", "我們去冒險吧。"], ["Let's collect leaves.", "我們來撿葉子吧。"]]]];
 const EP=[
  {t:'忘了帶傘',w:['borrow','forget','neighbor','invite','decide'],a:'story',n:'forgot 是 forget 的過去說法。',s:[['forget','It is raining, but I *forgot* my umbrella.','下雨了，可是我忘了帶雨傘。'],['neighbor','My *neighbor* sees me and smiles.','我的鄰居看到我，對我微笑。'],['','I *borrow* his yellow umbrella.','我向他借了黃色的雨傘。'],['invite','I want to thank him, so I *invite* him to dinner.','我想謝謝他，所以邀請他來吃晚餐。'],['decide',"What should I cook? I can't *decide*!",'我該煮什麼呢？我決定不了！'],['','In the end, we make soup together.','最後，我們一起煮了湯。']]},
  {t:'小麵包店',w:['bake','arrange','customer','choose','delicious'],a:'s2_',n:'',s:[['bake','I *bake* bread in a small shop.','我在一家小店裡烤麵包。'],['arrange','I *arrange* the bread by the window.','我把麵包排在窗邊。'],['customer','A little *customer* comes in.','一位小客人走了進來。'],['choose',"He can't *choose*. Bread or cake?",'他選不出來。麵包還是蛋糕？'],['','I give him a small piece of cake.','我給他一小塊蛋糕。'],['delicious','It is *delicious*! He smiles and buys two.','好好吃！他笑著買了兩個。']]},
@@ -129,18 +130,19 @@ function home(){
  <button class="mode" data-go="cards"><b>單字卡</b><span class="sub">看圖聽發音</span></button>
  <button class="mode" data-go="speak"><b>跟讀打分數</b><span class="sub">唸給手機聽</span></button>
  <button class="mode" data-go="sent"><b>句子練習</b><span class="sub">填空、重組、換字</span></button>
+ <button class="mode" data-go="talk"><b>情境說說看</b><span class="sub">用學過的字開口說</span></button>
  <button class="mode" data-go="quiz"><b>小測驗</b><span class="sub">學過的字隨機考</span></button>
  <button class="mode" data-go="hard"><b>常忘記</b><span class="sub">${h.length?h.length+' 個字':'目前沒有'}</span></button>
  <button class="mode" data-go="bk"><b>備份進度</b><span class="sub">換手機也能還原</span></button></div>`,
- {today:()=>session([...d.map(x=>({x,k:'rev'})),...f.map(x=>({x,k:'new'}))],true),test:()=>exam(c),ep:(b,v)=>epi(+v),cards:()=>card(0),speak:()=>speakList(),sent:()=>sentList(),
+ {talk:()=>{const l=W.filter(x=>st(x.w)).map(x=>x.w);l.length?talk(mix(l).slice(0,5),home):info('情境說說看','先學幾個字，再回來開口說。')},today:()=>session([...d.map(x=>({x,k:'rev'})),...f.map(x=>({x,k:'new'}))],true),test:()=>exam(c),ep:(b,v)=>epi(+v),cards:()=>card(0),speak:()=>speakList(),sent:()=>sentList(),
  quiz:()=>{const l=W.filter(x=>st(x.w));l.length?session(mix(l).slice(0,10).map(x=>({x,k:'rev'})),false):info('小測驗','還沒有學過的字。先做一次「今天的練習」，再回來考。')},
  hard:()=>h.length?session(h.map(x=>({x,k:'rev'})),false):info('常忘記','答錯 3 次以上的字會放在這裡，可以單獨練。目前還沒有。'),bk:backup})}
 function epi(i){const e=EP[i],r=ready(i),p=S.pass[i+1],left=ew(i).filter(x=>!st(x.w)).length,wait=left&&!fresh().length;
  const state=x=>{const s=st(x.w);return !s?'還沒學':s.step>=6?'學會了':s.due<=day()?'今天複習':s.due.slice(5).replace('-','/')+' 複習'};
  draw(top(`第 ${i+1} 集`)+`<div class="card">${pic(e.w[0])}<div class="pad"><h1>${e.t}</h1><p class="sub">${p?`已過關，答對 ${p} / 5`:r?'5 個字都學過了，可以挑戰過關':`還有 ${left} 個新字${wait?'，今天的新字學完了，明天繼續':''}`}</p>
  ${r?`<button class="go mt" data-go="t">${p?'再考一次':'挑戰過關'}</button>`:`<button class="go mt" data-go="l" ${wait?'disabled':''}>學新單字</button>`}
- <button class="mt" style="width:100%" data-go="s">看小故事</button></div></div><h2>這一集的單字</h2>${ew(i).map(x=>`<button class="w epb" data-go="c" data-v="${x.w}"><img src="i/${x.w}.jpg" alt=""><span class="l"><b class="en">${x.w}</b><br>${x.z}</span><span class="sub">${state(x)}</span></button>`).join('')}`,
- {t:()=>exam(i),l:()=>session(fresh().map(x=>({x,k:'new'})),true),s:()=>story(i),c:(b,v)=>card(W.indexOf(by(v)))})}
+ <button class="mt" style="width:100%" data-go="s">看小故事</button><div class="row mt"><button data-go="p">本集句型</button><button data-go="k">情境說說看</button></div></div></div><h2>這一集的單字</h2>${ew(i).map(x=>`<button class="w epb" data-go="c" data-v="${x.w}"><img src="i/${x.w}.jpg" alt=""><span class="l"><b class="en">${x.w}</b><br>${x.z}</span><span class="sub">${state(x)}</span></button>`).join('')}`,
+ {t:()=>exam(i),l:()=>session(fresh().map(x=>({x,k:'new'})),true),s:()=>story(i),p:()=>pattern(i),k:()=>talk(EP[i].w,()=>epi(i)),c:(b,v)=>card(W.indexOf(by(v)))})}
 function exam(i){const q=mix(ew(i)).map(x=>({x,k:'rev'})),retry=S.redo&&S.redo.i===i?S.redo.w.map(by).filter(Boolean):null;
  const list=retry&&retry.length?mix(retry).map(x=>({x,k:'rev'})):q,base=5-list.length;
  session(list,false,{i,base})}
@@ -167,7 +169,7 @@ function session(q,track,ex){
   if(k===0)draw(top(title,prog())+`<div class="card">${pic(x.w)}</div><h2>這張圖是哪個字？</h2><div class="grid">${opts.map(o=>`<button class="opt en" data-go="a" data-v="${o.w}">${o.w}</button>`).join('')}</div>`,{a:pick});
   else if(k===1){draw(top(title,prog())+`<div class="row"><h2 style="flex:1">聽聲音，選出對的圖</h2>${snd(x.w)}</div><div class="grid pics mt">${opts.map((o,i)=>`<button data-go="a" data-v="${o.w}" aria-label="第 ${i+1} 張圖">${pic(o.w)}</button>`).join('')}</div>`,{a:pick});play(x.w)}
   else spell(x,after,title,prog())};
- const fin=()=>ex?result():draw(top(title)+`<div class="card">${pic('invite')}<div class="pad"><h1>完成了</h1><p>練了 ${total} 個字，${missed.size?`有 ${missed.size} 個要再加強：<b class="en">${[...missed].join(', ')}</b>${track?'，明天會再出現。':'。'}`:'全部一次答對。'}</p><button class="go mt" data-go="s">接著看小故事</button></div></div>`,{s:()=>story(lastEp())});
+ const fin=()=>ex?result():draw(top(title)+`<div class="card">${pic('invite')}<div class="pad"><h1>完成了</h1><p>練了 ${total} 個字，${missed.size?`有 ${missed.size} 個要再加強：<b class="en">${[...missed].join(', ')}</b>${track?'，明天會再出現。':'。'}`:'全部一次答對。'}</p><button class="go mt" data-go="k">開口說 2 句</button><button class="mt" style="width:100%" data-go="s">接著看小故事</button></div></div>`,{s:()=>story(lastEp()),k:()=>talk(mix(W.filter(x=>st(x.w)).map(x=>x.w)).slice(0,2),home)});
  const result=()=>{const sc=ex.base+total-missed.size,ok=sc>=4,was=S.pass[ex.i+1],all=ex.i===EP.length-1;
   if(ok){S.pass[ex.i+1]=Math.max(was||0,sc);delete S.redo}else S.redo={i:ex.i,w:[...missed]};save();
   draw(top(title)+`<div class="card">${ok?mapHtml():pic(EP[ex.i].w[0])}<div class="pad"><h1>${ok?'過關了':'差一點點'}</h1><div class="score">${sc} / 5</div><p>${ok?(was?'複習得很好。':all?'第 4 集的房子點亮了。第 5 集做好後就能接著玩。':`第 ${ex.i+1} 間房子點亮了，第 ${ex.i+2} 集打開了。`):`答對 4 題就過關。下次只要補考這 ${missed.size} 個字：<b class="en">${[...missed].join(', ')}</b>`}</p>
@@ -205,9 +207,43 @@ function story(ep){const E=EP[ep],STORY=E.s;let zh=true,run=0;
  const on=(i,sc)=>app.querySelectorAll('.ln').forEach((e,j)=>{e.classList.toggle('on',i===j);if(sc&&i===j)e.scrollIntoView({block:'center',behavior:'smooth'})});
  const read=i=>i<STORY.length?speak(STORY[i][1].replace(/\*/g,''),STORY[i][2],E.a+(i+1),()=>story(ep),i<STORY.length-1?()=>read(i+1):null):story(ep)}
 
+function pattern(i){const p=PAT[i];
+ draw(top('本集句型',`第 ${i+1} 集`)+`<div class="card pad"><h1 class="en" style="font-size:28px;color:var(--g)">${p[0]}</h1><p class="mt">${p[1]}</p></div>
+ ${p[2].map((x,k)=>`<div class="card pad mt"><div class="row"><div style="flex:1"><p class="en" style="font-size:22px">${x[0]}</p><p class="sub">${x[1]}</p></div>${snd('pat'+(i+1)+'_'+k)}</div></div>`).join('')}
+ <button class="go mt" data-go="k">用這個句型說說看</button>`,{k:()=>talk(EP[i].w,()=>pattern(i))})}
+function talk(L,back,i=0,best=[]){const w=L[i],x=by(w),[zh,A]=SIT[w],last=i===L.length-1;let shown=false;
+ draw(top('情境說說看',`${i+1} / ${L.length}`)+`<div class="card">${pic(w)}<div class="pad"><p class="sub">用英文說說看</p><p style="font-size:22px;font-weight:700;line-height:1.5">${zh}</p>
+ <p class="mt sub">要用到：<b class="en" style="font-size:19px;color:var(--g)">${w}</b>（${x.z}）</p></div></div>
+ <button class="go mt" data-go="m" id="mic">按我，開始說</button><div id="out" role="status"></div>
+ <div class="row mt"><button data-go="h" id="hb">給我提示</button><button data-go="a">看參考說法</button></div><div id="ans"></div>
+ <div class="row mt"><button data-go="b">結束</button><button data-go="n">${last?'完成':'下一題'}</button></div>`,
+ {m:()=>go(),h:()=>{const p=A[0].split(' ');$('ans').innerHTML=`<div class="msg"><p class="sub">開頭這樣說</p><p class="en" style="font-size:22px">${p.slice(0,Math.ceil(p.length/2)).join(' ')} ……</p></div>`},
+  a:()=>{shown=true;$('ans').innerHTML=`<div class="msg"><div class="row"><div style="flex:1"><p class="sub">參考說法</p><p class="en" style="font-size:22px">${A[0]}</p>${A.slice(1).map(t=>`<p class="en sub">也可以說：${t}</p>`).join('')}</div>${snd('sit_'+w)}</div></div>`;play('sit_'+w)},
+  b:()=>back(),n:()=>last?done():talk(L,back,i+1,best)});
+ const $=k=>document.getElementById(k),btn=$('mic');
+ const note=t=>{$('out').innerHTML='<div class="msg bad"></div>';$('out').firstChild.textContent=t};
+ const idle=()=>{btn.textContent='再說一次';btn.disabled=false};
+ const done=()=>{const n=best.filter(v=>v!=null),avg=n.length?Math.round(n.reduce((a,b)=>a+b,0)/n.length):null;
+  draw(top('情境說說看')+`<div class="card">${pic('celebrate')}<div class="pad"><h1>說完了</h1>${avg==null?'<p>這次沒有打分數。可以多看幾次參考說法，跟著唸。</p>':`<div class="score">${avg} 分</div><p>${L.length} 題的平均分數。說得出來最重要，句子不完全一樣也沒關係。</p>`}<button class="go mt" data-go="r">再練一次</button><button class="mt" style="width:100%" data-go="b">返回</button></div></div>`,{r:()=>talk(mix(L),back),b:()=>back()})};
+ const judge=alts=>{alts=alts.filter(a=>a&&a.trim());if(!alts.length){note('沒有聽到聲音，靠近一點再說一次。');return idle()}
+  let top={sc:-1};for(const h of alts)for(const a of A){const T=norm(a),r=hit(T,norm(h)),sc=Math.round(100*r.filter(Boolean).length/T.length);if(sc>top.sc)top={sc,a,h}}
+  const stem=w.slice(0,Math.max(4,w.length-2)),has=alts.some(h=>norm(h).some(t=>t.startsWith(stem)||(x.f&&t===x.f)));
+  let sc=top.sc;if(!has)sc=Math.min(sc,60);best[i]=Math.max(best[i]||0,sc);
+  $('out').innerHTML=`<div class="msg"><div class="score">${sc} 分</div><p>${!has?`這句還沒用到 <b class="en">${w}</b>，加進去再試一次。`:sc>=80?'說得很好，意思清楚。':sc>=50?'意思差不多了，看看參考說法，再說一次會更自然。':'可以先按「給我提示」，再試一次。'}</p><p class="sub">手機聽到的是：<span class="en" id="heard"></span></p>${shown?'':'<button class="mt" data-go="a" style="width:100%">比較參考說法</button>'}</div>`;$('heard').textContent=top.h;idle()};
+ function go(){stopAu();sess('play-and-record');
+  if(dict){if(dict.active()){dict.stop();return}let t='',p='',live=false;off.forEach(f=>f());off=[dict.onFinal(e=>t+=e.text),dict.onPartial(e=>p=e.text),dict.onState(e=>{if(e.state==='listening'){live=true;btn.textContent='正在聽，說完按這裡'}if(e.state==='idle'&&live){live=false;judge([t||p])}})];
+   btn.textContent='準備中';dict.start({language:'en'}).catch(e=>{note(e&&e.code==='not_granted'?'麥克風沒有打開，請在權限裡允許。':MICNO);idle()});return}
+  if(!SR||framed){note(MICNO);return idle()}
+  if(mic){mic.stop();return}
+  const m=mic=new SR();let got=[],err='',ended=false;m.lang='en-US';m.maxAlternatives=3;m.interimResults=true;m.continuous=false;
+  m.onstart=()=>{btn.textContent='正在聽，說完按這裡'};m.onresult=e=>{const R=[...e.results];got=[0,1,2].map(k=>R.map(r=>(r[k]||r[0]).transcript).join(' '))};m.onerror=e=>{err=e.error};
+  m.onend=()=>{if(ended||mic!==m)return;ended=true;mic=null;if(err&&err!=='no-speech'&&err!=='aborted'&&!got.length){note(err==='network'?'網路不穩，請確認有連上網路再試。':MICNO);idle()}else judge(got)};
+  btn.textContent='準備中';setTimeout(()=>{if(mic===m&&btn.textContent==='準備中'){mic=null;try{m.abort()}catch(e){}note(MICNO);idle()}},6000);try{m.start()}catch(e){mic=null;note(MICNO);idle()}}
+}
 /* 跟讀 */
 let mic=null,dict=null,off=[];
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let framed=true;try{framed=window.top!==window}catch(e){}
+const MICNO=(()=>{let f=true;try{f=window.top!==window}catch(e){}return f?'在 Claude 裡打開時，麥克風會被擋住，所以這裡還不能打分數。請用 Safari 打開 playlearn365.github.io/town-english/ 。現在可以先看參考說法，跟著唸。':'這個瀏覽器不能用麥克風。請改用 Safari 或 Chrome，並允許使用麥克風。'})();
 const stopMic=()=>{off.forEach(f=>f());off=[];if(mic){const m=mic;mic=null;try{m.abort()}catch(e){}}if(dict&&dict.active())dict.stop()};
 if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{dict=d},()=>{});
 const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/neighbour/g,'neighbor').replace(/\bcannot\b/g,'cant').replace(/\bdo not\b/g,'dont').replace(/\bits\b/g,'it is').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
