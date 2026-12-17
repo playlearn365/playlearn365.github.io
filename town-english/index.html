@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小鎮英文</title>
+<meta name="claude:search" content="小鎮英文：繁體中文的英文單字練習 App。分成級和集，每集 5 個字和一篇小故事，過關就點亮小鎮地圖上的房子。有手繪繪本插圖的單字卡、真人感發音、看圖選字、聽音選圖、拼字、句子填空與重組、換字說、跟讀打分數、小故事，並依照遺忘時間自動安排複習。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3EBD8,#1E2219);--card:light-dark(#FFFCF4,#2A2F23);--ink:light-dark(#362F22,#F2ECDC);--sub:light-dark(#645945,#C4BBA4);--line:light-dark(#DDD0B2,#454B3A);--g:light-dark(#48693B,#8DB57A);--ong:light-dark(#fff,#182012);--soft:light-dark(#E4EAD2,#36422C);--r:light-dark(#A4481A,#F0A06E);--rs:light-dark(#F8E0CF,#4C3121)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+main{max-width:520px;margin:auto;padding:16px 16px 48px}
+button,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:52px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+button.go{background:var(--g);color:var(--ong);border-color:var(--g);font-weight:700;width:100%}
+button.go:disabled{opacity:.45}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.2}h2{font-size:21px;margin:28px 0 12px}
+.en{font-family:Georgia,"Times New Roman",serif}
+.sub{color:var(--sub);font-size:16px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top span{margin-left:auto;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.pad{padding:18px 20px 22px}
+.pic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.row{display:flex;gap:12px;align-items:center}.row>button{flex:1}
+.snd{flex:none!important;width:56px;height:56px;border-radius:50%;background:var(--g);border:0;color:var(--ong);display:grid;place-items:center;padding:0}
+.snd svg{width:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode{text-align:left;display:block;padding:14px 16px}.mode b{display:block;font-size:19px}
+.opt{font-size:21px}.ok{background:var(--soft)!important;border:2px solid var(--g)!important}.no{background:var(--rs)!important;border:2px solid var(--r)!important}
+.pics button{padding:0;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.chips button{min-width:52px;font-size:21px}
+.slot{min-height:64px;border-bottom:2px solid var(--line);font-size:26px;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.w{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.w img{width:72px;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.w span{margin-left:auto;text-align:right}
+.msg{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:14px}.msg.bad{background:var(--rs)}
+.score{font-size:56px;font-weight:700;line-height:1.1;color:var(--g)}
+.say{font-size:25px;line-height:1.6}.say button{border:0;background:none;min-height:44px;padding:2px 5px;font-size:25px}.say .miss{color:var(--r);text-decoration:underline wavy;text-underline-offset:6px}
+.map{position:relative;overflow:hidden}.dim{filter:grayscale(.75) brightness(.97)}.lit{position:absolute;inset:0;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:#6B6A5C;color:#fff;font-weight:700;font-size:17px;line-height:1}.pin::after{content:'';position:absolute;inset:-34px -14px -8px}.pin:not(.now):not(.done){width:26px;height:26px;font-size:14px;cursor:default}.pin.now{background:#A4481A}.pin.done{background:#3F6331}
+.epb{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0}.epb:disabled{opacity:.5;cursor:default}.w .l{margin:0;text-align:left;flex:1;line-height:1.4}
+.ph{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:2px 0 8px}.syl{font-size:23px;letter-spacing:.5px}.syl b{color:var(--r)}.syl i{font-style:normal;color:var(--sub);margin:0 2px}.ipa{font-family:'Lucida Sans Unicode','Arial Unicode MS','Noto Sans',sans-serif;font-size:19px;color:var(--sub)}
+.mt{margin-top:14px}mark{background:none;color:var(--r);font-weight:700}
+.ln{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 20px}.ln.on{background:var(--soft)}
+textarea{width:100%;min-height:90px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+{
+const W=[
+ {w:'borrow',p:'動詞',z:'借入，向別人借',s:'May I borrow this book?',sz:'我可以借這本書嗎？',f:'borrowed',pat:['May I borrow your ','?'],o:[['pen','筆'],['umbrella','雨傘'],['phone','手機']],pz:x=>`我可以借你的${x}嗎？`},
+ {w:'forget',p:'動詞',z:'忘記',s:'I often forget my umbrella.',sz:'我常常忘記帶雨傘。',f:'forgot',pat:["Don't forget your ",'.'],o:[['keys','鑰匙'],['umbrella','雨傘'],['lunch','午餐']],pz:x=>`別忘了帶你的${x}。`},
+ {w:'neighbor',p:'名詞',z:'鄰居',s:'My neighbor is very kind.',sz:'我的鄰居人很好。',pat:['My neighbor is very ','.'],o:[['kind','親切'],['funny','有趣'],['busy','忙']],pz:x=>`我的鄰居很${x}。`},
+ {w:'invite',p:'動詞',z:'邀請',s:'I want to invite him to dinner.',sz:'我想邀請他來吃晚餐。',f:'invited',pat:['I want to invite ',' to dinner.'],o:[['him','他'],['my friend','我的朋友'],['my neighbor','我的鄰居']],pz:x=>`我想邀請${x}來吃晚餐。`},
+ {w:'decide',p:'動詞',z:'決定',s:"I can't decide what to cook.",sz:'我沒辦法決定要煮什麼。',f:'decided',pat:["I can't decide what to ",'.'],o:[['cook','煮'],['eat','吃'],['wear','穿']],pz:x=>`我沒辦法決定要${x}什麼。`},
+ {w:'bake',p:'動詞',z:'烘烤（麵包、蛋糕）',s:'I bake bread every Sunday.',sz:'我每個星期天烤麵包。',f:'baked',pat:['I want to bake ','.'],o:[['bread','麵包'],['a cake','蛋糕'],['cookies','餅乾']],pz:x=>`我想烤${x}。`},
+ {w:'arrange',p:'動詞',z:'排好，安排',s:'I arrange the flowers on the table.',sz:'我把桌上的花排好。',f:'arranged',pat:['Please arrange the ','.'],o:[['flowers','花'],['books','書'],['chairs','椅子']],pz:x=>`請把${x}排好。`},
+ {w:'customer',p:'名詞',z:'顧客，客人',s:'The customer wants a cup of tea.',sz:'客人想要一杯茶。',pat:['The customer wants a cup of ','.'],o:[['tea','茶'],['coffee','咖啡'],['water','水']],pz:x=>`客人想要一杯${x}。`},
+ {w:'choose',p:'動詞',z:'選擇',s:'It is hard to choose one.',sz:'要選一個很難。',f:'chose',pat:['You can choose ','.'],o:[['a cake','一個蛋糕'],['a color','一個顏色'],['a seat','一個座位']],pz:x=>`你可以選${x}。`},
+ {w:'delicious',p:'形容詞',z:'美味的，很好吃',s:'This soup is delicious.',sz:'這碗湯很好喝。',pat:['This ',' is delicious.'],o:[['soup','湯'],['bread','麵包'],['fish','魚']],pz:x=>`這個${x}很美味。`},
+ {w:'accident',p:'名詞',z:'意外，事故',s:'He had a small accident.',sz:'他發生了一個小意外。',pat:['He had an accident at ','.'],o:[['home','家裡'],['school','學校'],['work','工作的地方']],pz:x=>`他在${x}發生意外。`},
+ {w:'apologize',p:'動詞',z:'道歉',s:'I want to apologize to you.',sz:'我想向你道歉。',f:'apologized',pat:['I want to apologize to ','.'],o:[['you','你'],['her','她'],['my friend','我的朋友']],pz:x=>`我想向${x}道歉。`},
+ {w:'repair',p:'動詞',z:'修理',s:'Can you repair my bike?',sz:'你可以修理我的腳踏車嗎？',f:'repaired',pat:['Can you repair my ','?'],o:[['bike','腳踏車'],['phone','手機'],['chair','椅子']],pz:x=>`你可以修理我的${x}嗎？`},
+ {w:'blanket',p:'名詞',z:'毛毯',s:'This blanket is soft and warm.',sz:'這條毛毯又軟又暖。',pat:['This blanket is ','.'],o:[['warm','很暖'],['soft','很軟'],['new','是新的']],pz:x=>`這條毛毯${x}。`},
+ {w:'comfortable',p:'形容詞',z:'舒服的',s:'This chair is very comfortable.',sz:'這張椅子很舒服。',pat:['This ',' is comfortable.'],o:[['chair','椅子'],['bed','床'],['sofa','沙發']],pz:x=>`這張${x}很舒服。`},
+ {w:'adventure',p:'名詞',z:'冒險',s:'Our trip was a big adventure.',sz:'我們的旅行是一場大冒險。',pat:['I want an adventure ','.'],o:[['in the forest','在森林'],['in the mountains','在山上'],['by the sea','在海邊']],pz:x=>`我想要${x}冒險。`},
+ {w:'collect',p:'動詞',z:'收集',s:'I collect leaves in the fall.',sz:'我在秋天收集葉子。',f:'collected',pat:['I like to collect ','.'],o:[['leaves','葉子'],['stamps','郵票'],['stones','石頭']],pz:x=>`我喜歡收集${x}。`},
+ {w:'brave',p:'形容詞',z:'勇敢的',s:'The little dog is very brave.',sz:'這隻小狗很勇敢。',pat:['The little ',' is brave.'],o:[['dog','小狗'],['girl','小女孩'],['boy','小男孩']],pz:x=>`${x}很勇敢。`},
+ {w:'protect',p:'動詞',z:'保護',s:'A hat can protect you from the sun.',sz:'帽子可以幫你擋太陽。',f:'protected',pat:['We should protect the ','.'],o:[['trees','樹'],['animals','動物'],['sea','大海']],pz:x=>`我們應該保護${x}。`},
+ {w:'celebrate',p:'動詞',z:'慶祝',s:'We celebrate her birthday together.',sz:'我們一起慶祝她的生日。',f:'celebrated',pat:["Let's celebrate ",'.'],o:[['your birthday','你的生日'],['the new year','新年'],['your new job','你的新工作']],pz:x=>`我們來慶祝${x}。`}];
+const PH={borrow:['*bor·row','ˈbɑːroʊ'],forget:['for·*get','fɚˈɡɛt'],neighbor:['*neigh·bor','ˈneɪbɚ'],invite:['in·*vite','ɪnˈvaɪt'],decide:['de·*cide','dɪˈsaɪd'],
+bake:['*bake','beɪk'],arrange:['ar·*range','əˈreɪndʒ'],customer:['*cus·tom·er','ˈkʌstəmɚ'],choose:['*choose','tʃuːz'],delicious:['de·*li·cious','dɪˈlɪʃəs'],
+accident:['*ac·ci·dent','ˈæksədənt'],apologize:['a·*pol·o·gize','əˈpɑːlədʒaɪz'],repair:['re·*pair','rɪˈpɛr'],blanket:['*blan·ket','ˈblæŋkɪt'],comfortable:['*com·fort·a·ble','ˈkʌmftɚbəl'],
+adventure:['ad·*ven·ture','ədˈvɛntʃɚ'],collect:['col·*lect','kəˈlɛkt'],brave:['*brave','breɪv'],protect:['pro·*tect','prəˈtɛkt'],celebrate:['*cel·e·brate','ˈsɛləbreɪt']};
+const phon=w=>{const p=PH[w];if(!p)return'';return `<p class="ph"><span class="en syl">${p[0].split('·').map(x=>x[0]==='*'?`<b>${x.slice(1)}</b>`:x).join('<i>·</i>')}</span><span class="ipa">/${p[1]}/</span></p>`+(w==='comfortable'?'<p class="sub">口語常唸成三個音節：COMF-ter-ble</p>':'')};
+const EP=[
+ {t:'忘了帶傘',w:['borrow','forget','neighbor','invite','decide'],a:'story',n:'forgot 是 forget 的過去說法。',s:[['forget','It is raining, but I *forgot* my umbrella.','下雨了，可是我忘了帶雨傘。'],['neighbor','My *neighbor* sees me and smiles.','我的鄰居看到我，對我微笑。'],['','I *borrow* his yellow umbrella.','我向他借了黃色的雨傘。'],['invite','I want to thank him, so I *invite* him to dinner.','我想謝謝他，所以邀請他來吃晚餐。'],['decide',"What should I cook? I can't *decide*!",'我該煮什麼呢？我決定不了！'],['','In the end, we make soup together.','最後，我們一起煮了湯。']]},
+ {t:'小麵包店',w:['bake','arrange','customer','choose','delicious'],a:'s2_',n:'',s:[['bake','I *bake* bread in a small shop.','我在一家小店裡烤麵包。'],['arrange','I *arrange* the bread by the window.','我把麵包排在窗邊。'],['customer','A little *customer* comes in.','一位小客人走了進來。'],['choose',"He can't *choose*. Bread or cake?",'他選不出來。麵包還是蛋糕？'],['','I give him a small piece of cake.','我給他一小塊蛋糕。'],['delicious','It is *delicious*! He smiles and buys two.','好好吃！他笑著買了兩個。']]},
+ {t:'腳踏車小意外',w:['accident','apologize','repair','blanket','comfortable'],a:'s3_',n:'',s:[['accident','I have a small *accident* on my bike.','我騎腳踏車發生了小意外。'],['','I hit a chair, and its leg breaks.','我撞到一張椅子，椅腳斷了。'],['apologize','I *apologize* to the old woman.','我向老奶奶道歉。'],['repair','I *repair* the chair for her.','我幫她修好椅子。'],['blanket','She puts a soft *blanket* on it.','她在上面鋪了一條柔軟的毛毯。'],['comfortable','Now the chair is very *comfortable*.','現在這張椅子很舒服。']]},
+ {t:'森林冒險',w:['adventure','collect','brave','protect','celebrate'],a:'s4_',n:'',s:[['adventure','Today we go on an *adventure* in the forest.','今天我們去森林冒險。'],['collect','We *collect* red and yellow leaves.','我們收集紅色和黃色的葉子。'],['brave','It is dark, but the little dog is *brave*.','天黑了，但是小狗很勇敢。'],['protect','He walks in front to *protect* us.','牠走在前面保護我們。'],['','We find the way home.','我們找到了回家的路。'],['celebrate','We *celebrate* with hot soup.','我們喝熱湯慶祝。']]}];
+const GAP=[1,3,7,14,30],KEY='town-english-v1',app=document.getElementById('app');
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let S={w:{},score:{},pass:{}};
+const valid=x=>x&&typeof x==='object'&&x.w&&typeof x.w==='object'&&!Array.isArray(x.w);
+try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x))S={w:x.w,score:x.score||{},pass:x.pass||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const by=w=>W.find(x=>x.w===w),st=w=>S.w[w],mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const due=()=>W.filter(x=>st(x.w)&&st(x.w).step<6&&st(x.w).due<=day());
+const open=i=>i===0||!!S.pass[i],cur=()=>{let i=0;while(i<EP.length-1&&S.pass[i+1])i++;return i},ew=i=>EP[i].w.map(by),ready=i=>EP[i].w.every(st),got=()=>EP.filter((e,i)=>S.pass[i+1]).length;
+const avail=()=>EP.flatMap((e,i)=>open(i)?ew(i):[]);
+const fresh=()=>{const n=W.filter(x=>st(x.w)&&st(x.w).first===day()).length;return avail().filter(x=>!st(x.w)).slice(0,Math.max(0,3-n))};
+const hard=()=>W.filter(x=>st(x.w)&&st(x.w).wrong>=3);
+const SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
+const au=new Audio();let tok=0;
+const play=(f,r=1)=>{const t=++tok;au.src='a/'+f+'.mp3';au.defaultPlaybackRate=au.playbackRate=r;return new Promise(res=>{const end=()=>{if(t===tok)res(true)};au.onended=end;au.onerror=end;const p=au.play();if(p)p.catch(()=>res(false))})};
+const stopAu=()=>{tok++;au.pause()};
+const pic=w=>`<img class="pic" src="i/${w}.jpg" alt="">`;
+const snd=(f,l='播放發音')=>`<button class="snd" data-play="${f}" aria-label="${l}">${SVG}</button>`;
+const top=(t,r='')=>`<div class="top"><button data-home>回首頁</button><b>${t}</b><span>${r}</span></div>`;
+let click={};
+const draw=(h,c={})=>{stopMic();stopAu();app.innerHTML=h;click=c;scrollTo(0,0)};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('home' in d)return home();
+ if(d.play)return void play(d.play,+d.rate||1);
+ if(d.go&&click[d.go])click[d.go](b,d.v)});
+const hl=s=>s.replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+const inS=(x,s=x.s)=>s.replace(x.w,`<mark>${x.w}</mark>`);
+
+const POS=[[12.1, 82.4], [37.3, 82.4], [25.2, 58.8], [52.4, 62.2], [37.3, 42.8], [65.3, 44.6], [48.6, 25.2], [66.8, 24.0], [74.3, 9.2], [91.7, 14.2]];
+const mapHtml=()=>{const g=EP.map((e,i)=>S.pass[i+1]?`radial-gradient(circle at ${POS[i][0]}% ${POS[i][1]}%,#000 11%,transparent 19%)`:'').filter(Boolean).join(',');
+ return `<div class="map"><img class="pic dim" src="i/map.jpg" alt="小鎮地圖，已經點亮 ${got()} 間房子">${g?`<img class="pic lit" src="i/map.jpg" alt="" style="-webkit-mask-image:${g};mask-image:${g}">`:''}${POS.map((p,i)=>{const on=i<EP.length&&open(i),ok=!!S.pass[i+1];return `<button class="pin ${ok?'done':on?'now':''}" style="left:${p[0]}%;top:${p[1]+9}%" ${on?`data-go="ep" data-v="${i}"`:'disabled'} aria-label="第 ${i+1} 集${ok?'，已過關':on?'':'，還沒打開'}">${i+1}</button>`}).join('')}</div>`};
+function home(){
+ const d=due(),f=fresh(),h=hard(),n=d.length+f.length,c=cur(),can=!S.pass[c+1]&&ready(c);
+ const badge=i=>S.pass[i+1]?`過關，${S.pass[i+1]} / 5`:!open(i)?'還沒打開':ready(i)?'可以挑戰':`學了 ${EP[i].w.filter(st).length} / 5`;
+ draw(`<div class="card">${mapHtml()}<div class="pad"><h1>小鎮英文</h1><p class="sub">第一級，點亮 ${got()} 間房子，學過 ${Object.keys(S.w).filter(by).length} 個字</p>
+ ${can?`<button class="go mt" data-go="test">挑戰第 ${c+1} 集過關</button>`:''}
+ <button class="${can?'':'go '}mt" style="width:100%" data-go="today" ${n?'':'disabled'}>${n?`今天的練習：複習 ${d.length}、新字 ${f.length}`:'今天的練習完成了'}</button></div></div>
+ <h2>每一集</h2><div>${EP.map((e,i)=>`<button class="w epb" data-go="ep" data-v="${i}" ${open(i)?'':'disabled'}><img src="i/${e.w[0]}.jpg" alt=""><span class="l"><b>第 ${i+1} 集</b><br>${e.t}</span><span class="sub">${badge(i)}</span></button>`).join('')}<p class="sub mt">第 5 到 10 集還沒做，之後再加。</p></div>
+ <h2>自己選</h2><div class="grid">
+ <button class="mode" data-go="cards"><b>單字卡</b><span class="sub">看圖聽發音</span></button>
+ <button class="mode" data-go="speak"><b>跟讀打分數</b><span class="sub">唸給手機聽</span></button>
+ <button class="mode" data-go="sent"><b>句子練習</b><span class="sub">填空、重組、換字</span></button>
+ <button class="mode" data-go="quiz"><b>小測驗</b><span class="sub">學過的字隨機考</span></button>
+ <button class="mode" data-go="hard"><b>常忘記</b><span class="sub">${h.length?h.length+' 個字':'目前沒有'}</span></button>
+ <button class="mode" data-go="bk"><b>備份進度</b><span class="sub">換手機也能還原</span></button></div>`,
+ {today:()=>session([...d.map(x=>({x,k:'rev'})),...f.map(x=>({x,k:'new'}))],true),test:()=>exam(c),ep:(b,v)=>epi(+v),cards:()=>card(0),speak:()=>speakList(),sent:()=>sentList(),
+ quiz:()=>{const l=W.filter(x=>st(x.w));l.length?session(mix(l).slice(0,10).map(x=>({x,k:'rev'})),false):info('小測驗','還沒有學過的字。先做一次「今天的練習」，再回來考。')},
+ hard:()=>h.length?session(h.map(x=>({x,k:'rev'})),false):info('常忘記','答錯 3 次以上的字會放在這裡，可以單獨練。目前還沒有。'),bk:backup})}
+function epi(i){const e=EP[i],r=ready(i),p=S.pass[i+1],left=ew(i).filter(x=>!st(x.w)).length,wait=left&&!fresh().length;
+ const state=x=>{const s=st(x.w);return !s?'還沒學':s.step>=6?'學會了':s.due<=day()?'今天複習':s.due.slice(5).replace('-','/')+' 複習'};
+ draw(top(`第 ${i+1} 集`)+`<div class="card">${pic(e.w[0])}<div class="pad"><h1>${e.t}</h1><p class="sub">${p?`已過關，答對 ${p} / 5`:r?'5 個字都學過了，可以挑戰過關':`還有 ${left} 個新字${wait?'，今天的新字學完了，明天繼續':''}`}</p>
+ ${r?`<button class="go mt" data-go="t">${p?'再考一次':'挑戰過關'}</button>`:`<button class="go mt" data-go="l" ${wait?'disabled':''}>學新單字</button>`}
+ <button class="mt" style="width:100%" data-go="s">看小故事</button></div></div><h2>這一集的單字</h2>${ew(i).map(x=>`<button class="w epb" data-go="c" data-v="${x.w}"><img src="i/${x.w}.jpg" alt=""><span class="l"><b class="en">${x.w}</b><br>${x.z}</span><span class="sub">${state(x)}</span></button>`).join('')}`,
+ {t:()=>exam(i),l:()=>session(fresh().map(x=>({x,k:'new'})),true),s:()=>story(i),c:(b,v)=>card(W.indexOf(by(v)))})}
+function exam(i){const q=mix(ew(i)).map(x=>({x,k:'rev'})),retry=S.redo&&S.redo.i===i?S.redo.w.map(by).filter(Boolean):null;
+ const list=retry&&retry.length?mix(retry).map(x=>({x,k:'rev'})):q,base=5-list.length;
+ session(list,false,{i,base})}
+const info=(t,m)=>draw(top(t)+`<div class="card pad"><p>${m}</p></div>`);
+
+const cardBody=x=>`<div class="card">${pic(x.w)}<div class="pad"><div class="row"><h1 class="en" style="font-size:42px;flex:1;color:var(--g)">${x.w}</h1>${snd(x.w)}</div>${phon(x.w)}
+ <p style="font-size:21px;font-weight:700"><span class="sub" style="font-weight:400">${x.p}</span> ${x.z}</p>${x.f?`<p class="sub">說過去的事用 <b class="en">${x.f}</b></p>`:''}
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><div style="flex:1"><p class="en" style="font-size:21px">${inS(x)}</p><p class="sub">${x.sz}</p></div>${snd(x.w+'_s','播放例句')}</div></div></div>`;
+function card(i){const L=avail(),x=W[i],n=L.length;draw(top('單字卡',`${i+1} / ${n}`)+cardBody(x)+`<div class="row mt"><button data-go="p" ${i?'':'disabled'}>上一個</button><button data-go="s">跟讀</button><button data-go="n">${i<n-1?'下一個':'完成'}</button></div>`,{p:()=>card(i-1),n:()=>i<n-1?card(i+1):home(),s:()=>speak(x.s,x.sz,x.w+'_s',()=>card(i))})}
+
+function session(q,track,ex){
+ const total=q.length,missed=new Set(),done=new Set();let turn=Math.floor(Math.random()*3);
+ const next=()=>{if(!q.length)return fin();const it=q.shift();it.k==='new'?learn(it.x):ask(it.x)};
+ const title=ex?`第 ${ex.i+1} 集過關挑戰`:track?'今天的練習':'小測驗',prog=()=>`完成 ${done.size} / ${total}`;
+ const learn=x=>{draw(top('新單字',prog())+cardBody(x)+`<button class="go mt" data-go="n">看好了，考考我</button>`,{n:()=>ask(x)})};
+ const mark=(x,ok)=>{const s=S.w[x.w]||(track?S.w[x.w]={step:0,due:day(),wrong:0,first:day()}:null);
+  if(!ok){if(!missed.has(x.w)&&s){s.wrong++;s.step=0;s.due=day(1)}missed.add(x.w);if(ex)done.add(x.w);else q.push({x,k:'rev'})}
+  else{done.add(x.w);if(track&&s&&!missed.has(x.w)){s.step++;s.due=s.step>=6?'9999-12-31':day(GAP[s.step-1])}}
+  save()};
+ const after=(x,ok)=>{mark(x,ok);const m=document.createElement('div');m.className='msg'+(ok?'':' bad');m.setAttribute('role','status');
+  m.innerHTML=`<b>${ok?'答對了':'再記一次'}</b><p><b class="en">${x.w}</b> ${x.z}</p>${ok||ex?'':'<p class="sub">等一下會再出現一次。</p>'}<button class="go mt" data-go="n">繼續</button>`;app.append(m);click.n=next;play(x.w);m.scrollIntoView({block:'end',behavior:'smooth'})};
+ const ask=x=>{const k=turn++%3,pool=avail().filter(y=>y!==x),opts=mix([x,...mix(pool).slice(0,3)]);let lock=false;
+  const pick=(b,v)=>{if(lock)return;lock=true;const ok=v===x.w;b.classList.add(ok?'ok':'no');if(!ok)app.querySelector(`[data-v="${x.w}"]`).classList.add('ok');after(x,ok)};
+  if(k===0)draw(top(title,prog())+`<div class="card">${pic(x.w)}</div><h2>這張圖是哪個字？</h2><div class="grid">${opts.map(o=>`<button class="opt en" data-go="a" data-v="${o.w}">${o.w}</button>`).join('')}</div>`,{a:pick});
+  else if(k===1){draw(top(title,prog())+`<div class="row"><h2 style="flex:1">聽聲音，選出對的圖</h2>${snd(x.w)}</div><div class="grid pics mt">${opts.map((o,i)=>`<button data-go="a" data-v="${o.w}" aria-label="第 ${i+1} 張圖">${pic(o.w)}</button>`).join('')}</div>`,{a:pick});play(x.w)}
+  else spell(x,after,title,prog())};
+ const fin=()=>ex?result():draw(top(title)+`<div class="card">${pic('invite')}<div class="pad"><h1>完成了</h1><p>練了 ${total} 個字，${missed.size?`有 ${missed.size} 個要再加強：<b class="en">${[...missed].join(', ')}</b>${track?'，明天會再出現。':'。'}`:'全部一次答對。'}</p><button class="go mt" data-go="s">接著看小故事</button></div></div>`,{s:()=>story(lastEp())});
+ const result=()=>{const sc=ex.base+total-missed.size,ok=sc>=4,was=S.pass[ex.i+1],all=ex.i===EP.length-1;
+  if(ok){S.pass[ex.i+1]=Math.max(was||0,sc);delete S.redo}else S.redo={i:ex.i,w:[...missed]};save();
+  draw(top(title)+`<div class="card">${ok?mapHtml():pic(EP[ex.i].w[0])}<div class="pad"><h1>${ok?'過關了':'差一點點'}</h1><div class="score">${sc} / 5</div><p>${ok?(was?'複習得很好。':all?'第 4 集的房子點亮了。第 5 集做好後就能接著玩。':`第 ${ex.i+1} 間房子點亮了，第 ${ex.i+2} 集打開了。`):`答對 4 題就過關。下次只要補考這 ${missed.size} 個字：<b class="en">${[...missed].join(', ')}</b>`}</p>
+  ${ok?(all?'<button class="go mt" data-home>回小鎮</button>':'<button class="go mt" data-go="n">看下一集</button>'):'<button class="go mt" data-go="c">先複習這些字</button><button class="mt" style="width:100%" data-go="a">馬上補考</button>'}<button class="mt" style="width:100%" data-go="s">看小故事</button></div></div>`,
+  {n:()=>epi(ex.i+1),a:()=>exam(ex.i),c:()=>review([...missed].map(by),()=>exam(ex.i)),s:()=>story(ex.i),ep:(b,v)=>epi(+v)})};
+ next()}
+const lastEp=()=>{let r=0;EP.forEach((e,i)=>{if(open(i)&&e.w.some(st))r=i});return r};
+function review(l,then,i=0){draw(top('複習',`${i+1} / ${l.length}`)+cardBody(l[i])+`<button class="go mt" data-go="n">${i<l.length-1?'下一個':'補考'}</button>`,{n:()=>i<l.length-1?review(l,then,i+1):then()})}
+
+function spell(x,after,title,r){const L=mix([...x.w].map((c,i)=>({c,i})));let a=[],lock=false;
+ const d=()=>{app.querySelector('.slot').textContent=a.map(n=>L[n].c).join('')||' ';app.querySelectorAll('[data-go=l]').forEach((b,i)=>b.disabled=a.includes(i)||lock)};
+ draw(top(title,r)+`<div class="row"><div style="flex:1"><h2 style="margin-top:0">把字母排成單字</h2><p>${x.z}</p></div>${snd(x.w)}</div><div class="slot en" aria-live="polite"></div><div class="chips en">${L.map((l,i)=>`<button data-go="l" data-v="${i}">${l.c}</button>`).join('')}</div><button data-go="u">退一格</button>`,
+ {l:(b,v)=>{if(lock)return;a.push(+v);if(a.length===L.length){lock=true;d();after(x,a.map(n=>L[n].c).join('')===x.w)}else d()},u:()=>{if(!lock){a.pop();d()}}});d();play(x.w)}
+
+const listOf=(t,sub,go)=>draw(top(t)+`<p class="sub">${sub}</p><div class="grid mt">${avail().map(x=>`<button data-go="g" data-v="${x.w}" class="mode" style="padding:0;overflow:hidden">${pic(x.w)}<b class="en" style="padding:10px 14px">${x.w}</b></button>`).join('')}</div>`,{g:(b,v)=>go(by(v))});
+const speakList=()=>listOf('跟讀打分數','選一個字，跟著唸它的例句。',x=>speak(x.s,x.sz,x.w+'_s',speakList));
+const sentList=()=>listOf('句子練習','選一個字，練填空、重組、換字說。',fill);
+function fill(x){const opts=mix([x,...mix(avail().filter(y=>y!==x)).slice(0,2)]);let lock=false;
+ draw(top('1 填空','第 1 步，共 3 步')+`<div class="card">${pic(x.w)}<div class="pad"><p class="en" style="font-size:23px">${x.s.replace(x.w,'＿＿＿')}</p><p class="sub">${x.sz}</p></div></div><div class="chips en">${opts.map(o=>`<button data-go="a" data-v="${o.w}">${o.w}</button>`).join('')}</div>`,
+ {a:(b,v)=>{if(lock)return;if(v!==x.w)return b.classList.add('no');lock=true;b.classList.add('ok');play(x.w+'_s');next(()=>order(x),'下一步：重組')}})}
+const next=(f,t)=>{const m=document.createElement('button');m.className='go mt';m.dataset.go='nx';m.textContent=t;app.append(m);click.nx=f;m.scrollIntoView({block:'end',behavior:'smooth'})};
+function order(x){const T=x.s.replace(/[.?]$/,'').split(' '),end=x.s.slice(-1),L=mix(T);let a=[],lock=false;
+ const d=()=>{app.querySelector('.slot').textContent=a.map(n=>L[n]).join(' ')+(lock?end:'')||' ';app.querySelectorAll('[data-go=l]').forEach((b,i)=>b.disabled=lock||a.includes(i))};
+ const say=t=>app.querySelector('#hint').textContent=t;
+ draw(top('2 重組','第 2 步，共 3 步')+`<p style="font-size:21px">${x.sz}</p><div class="slot en"></div><div class="chips en">${L.map((t,i)=>`<button data-go="l" data-v="${i}">${t}</button>`).join('')}</div><p id="hint" role="status" class="sub">依照順序點單字。</p><button class="mt" data-go="u">退一格</button>`,
+ {l:(b,v)=>{if(lock)return;a.push(+v);if(a.length===T.length){if(a.map(n=>L[n]).join(' ')===T.join(' ')){lock=true;say('排對了');play(x.w+'_s');next(()=>swap(x),'下一步：換字說')}else say('順序還不對，按「退一格」改改看。')}d()},u:()=>{if(!lock){a.pop();say('依照順序點單字。');d()}}});d()}
+function swap(x,i=0){const s=x.pat[0]+x.o[i][0]+x.pat[1];draw(top('3 換字說','第 3 步，共 3 步')+`<p class="sub">點下面的字，句子會跟著換。</p><div class="card pad mt"><div class="row"><div style="flex:1"><p class="en" style="font-size:25px">${x.pat[0]}<mark>${x.o[i][0]}</mark>${x.pat[1]}</p><p class="sub">${x.pz(x.o[i][1])}</p></div>${snd(x.w+'_p'+i)}</div></div>
+ <div class="chips en">${x.o.map((o,j)=>`<button data-go="c" data-v="${j}" class="${j===i?'ok':''}">${o[0]}</button>`).join('')}</div><button class="go" data-go="s">換我說，打分數</button><button class="mt" data-go="d" style="width:100%">練別的字</button>`,
+ {c:(b,v)=>{swap(x,+v);play(x.w+'_p'+v)},s:()=>speak(s,x.pz(x.o[i][1]),x.w+'_p'+i,()=>swap(x,i)),d:sentList})}
+
+function story(ep){const E=EP[ep],STORY=E.s;let zh=true,run=0;
+ draw(top(E.t,`第 ${ep+1} 集`)+`<div class="card">${STORY.map((l,i)=>(l[0]?pic(l[0]):'')+`<button class="ln" data-go="l" data-v="${i}"><span class="en" style="font-size:21px">${hl(l[1])}</span><br><span class="sub zh">${l[2]}</span></button>`).join('')}</div><p class="sub mt">${E.n}點任何一句都可以聽。</p>
+ <div class="row mt"><button class="go" data-go="all">整篇播放</button><button data-go="z">藏起中文</button></div><button class="mt" data-go="r" style="width:100%">跟讀這個故事</button>`,
+ {l:(b,v)=>{run++;on(+v);play(E.a+(+v+1)).then(()=>on(-1))},all:async()=>{const me=++run;for(let i=0;i<STORY.length;i++){on(i,1);const ok=await play(E.a+(i+1));if(!ok||me!==run)break}if(me===run)on(-1)},z:b=>{zh=!zh;app.querySelectorAll('.zh').forEach(e=>e.style.display=zh?'':'none');b.textContent=zh?'藏起中文':'顯示中文'},r:()=>read(0)});
+ const on=(i,sc)=>app.querySelectorAll('.ln').forEach((e,j)=>{e.classList.toggle('on',i===j);if(sc&&i===j)e.scrollIntoView({block:'center',behavior:'smooth'})});
+ const read=i=>i<STORY.length?speak(STORY[i][1].replace(/\*/g,''),STORY[i][2],E.a+(i+1),()=>story(ep),i<STORY.length-1?()=>read(i+1):null):story(ep)}
+
+/* 跟讀 */
+let mic=null,dict=null,off=[];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let framed=true;try{framed=window.top!==window}catch(e){}
+const stopMic=()=>{off.forEach(f=>f());off=[];if(mic){const m=mic;mic=null;try{m.abort()}catch(e){}}if(dict&&dict.active())dict.stop()};
+if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{dict=d},()=>{});
+const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/neighbour/g,'neighbor').replace(/\bcannot\b/g,'cant').replace(/\bdo not\b/g,'dont').replace(/\bits\b/g,'it is').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);
+const hit=(T,H)=>{const n=T.length,m=H.length,D=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n;i--;)for(let j=m;j--;)D[i][j]=T[i]===H[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);const r=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m)if(T[i]===H[j]){r[i]=true;i++;j++}else D[i+1][j]>=D[i][j+1]?i++:j++;return r};
+const best=(T,alts)=>alts.map(a=>({a,h:hit(T,norm(a))})).sort((p,q)=>q.h.filter(Boolean).length-p.h.filter(Boolean).length)[0];
+const slow=w=>{const k=w.toLowerCase().replace(/[^a-z']/g,''),v=by(k);if(v)return void play(v.w,.7);if('speechSynthesis'in window){stopAu();const u=new SpeechSynthesisUtterance(k);u.lang='en-US';u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u)}};
+function speak(s,z,f,back,nextF){
+ const words=s.split(' '),T=words.map(w=>norm(w)[0]),hist=()=>S.score[s]||[];let rec=null,url=null;
+ draw(top('跟讀打分數')+`<div class="card pad"><div class="say en" id="say">${words.map(w=>`<button data-go="w" data-v="${w.replace(/"/g,'')}">${w}</button>`).join('')}</div><p class="sub">${z}</p>
+ <div class="row mt"><button data-play="${f}">聽一次</button><button data-play="${f}" data-rate="0.75">慢慢聽</button></div></div>
+ <button class="go mt" data-go="m" id="mic">按我，開始唸</button><div id="out" role="status"></div>
+ <button class="mt" data-go="r" id="rec" style="width:100%" ${navigator.mediaDevices&&window.MediaRecorder&&!framed?'':'hidden'}>錄下來，聽自己的聲音</button><audio id="me" controls hidden style="width:100%;margin-top:10px"></audio>
+ <p class="sub mt" id="h"></p><div class="row mt"><button data-go="b">返回</button>${nextF?'<button data-go="n">下一句</button>':''}</div>`,
+ {w:(b,v)=>slow(v),m:()=>listen(),b:()=>back(),n:()=>nextF(),r:()=>record()});
+ const $=i=>document.getElementById(i),btn=$('mic');
+ const showH=()=>{const h=hist();$('h').textContent=h.length?`最近的分數：${h.slice(-5).join('、')}，最高 ${Math.max(...h)} 分`:''};showH();
+ const note=t=>{$('out').innerHTML='<div class="msg bad"></div>';$('out').firstChild.textContent=t};
+ const idle=()=>{btn.textContent='再唸一次';btn.disabled=false};
+ const judge=alts=>{alts=alts.filter(a=>a&&a.trim());if(!alts.length){note('沒有聽到聲音，靠近手機再唸一次。');return idle()}
+  const r=best(T,alts),sc=Math.round(100*r.h.filter(Boolean).length/T.length);(S.score[s]=hist()).push(sc);S.score[s]=S.score[s].slice(-30);save();
+  [...$('say').children].forEach((b,i)=>b.classList.toggle('miss',!r.h[i]));
+  const miss=words.filter((w,i)=>!r.h[i]).map(w=>w.replace(/[.?!,]/g,''));
+  $('out').innerHTML=`<div class="msg"><div class="score">${sc} 分</div><p>${miss.length?'這些字再練一次：<b class="en">'+miss.join(', ')+'</b>。點上面的字可以慢慢聽。':'每個字都聽清楚了。'}</p><p class="sub">手機聽到的是：<span class="en" id="heard"></span></p></div>`;$('heard').textContent=r.a;showH();idle()};
+ const FAIL=framed?'在 Claude 裡打開時，Claude 為了安全會擋住麥克風，所以這裡還不能打分數。現在可以先按「聽一次」跟著唸。':'這個瀏覽器不能用麥克風。請改用 Safari 或 Chrome，並允許使用麥克風。';
+ function listen(){stopAu();if(rec){return note('請先停止錄音。')}
+  if(dict)return viaDict();if(!SR||framed){note(FAIL);return idle()}
+  if(mic){mic.stop();return}
+  const m=mic=new SR();let got=[],err='',ended=false;m.lang='en-US';m.maxAlternatives=3;m.interimResults=true;m.continuous=false;
+  m.onstart=()=>{btn.textContent='正在聽，唸完按這裡'};
+  m.onresult=e=>{const R=[...e.results];got=[0,1,2].map(k=>R.map(r=>(r[k]||r[0]).transcript).join(' '))};
+  m.onerror=e=>{err=e.error};
+  m.onend=()=>{if(ended||mic!==m)return;ended=true;mic=null;if(err&&err!=='no-speech'&&err!=='aborted'&&!got.length){note(err==='network'?'網路不穩，請確認有連上網路再試。':FAIL+'（如果剛剛按了不允許，請到瀏覽器設定打開麥克風。）');idle()}else judge(got)};
+  btn.textContent='準備中';setTimeout(()=>{if(mic===m&&btn.textContent==='準備中'){mic=null;try{m.abort()}catch(e){}note(FAIL);idle()}},6000);try{m.start()}catch(e){mic=null;note(FAIL);idle()}}
+ function viaDict(){if(dict.active()){dict.stop();return}let t='',p='';off.forEach(f=>f());let live=false;
+  off=[dict.onFinal(e=>t+=e.text),dict.onPartial(e=>p=e.text),dict.onState(e=>{if(e.state==='listening'){live=true;btn.textContent='正在聽，唸完按這裡'}if(e.state==='idle'&&live){live=false;judge([t||p])}})];
+  btn.textContent='準備中';setTimeout(()=>{if(btn.isConnected&&btn.textContent==='準備中'&&!live){dict.stop();note(FAIL);idle()}},8000);dict.start({language:'en'}).catch(e=>{note(e&&e.code==='not_granted'?'麥克風沒有打開，請在權限裡允許。':FAIL);idle()})}
+ async function record(){const b=$('rec');if(rec){rec.stop();return}stopAu();stopMic();
+  let g;try{g=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return note(FAIL)}
+  if(!b.isConnected){g.getTracks().forEach(t=>t.stop());return}
+  const c=[];rec=new MediaRecorder(g);const kill=()=>{if(rec&&rec.state!=='inactive')rec.stop()};off.push(kill);rec.ondataavailable=e=>c.push(e.data);rec.onstop=()=>{g.getTracks().forEach(t=>t.stop());const ty=rec.mimeType;rec=null;if(!b.isConnected)return;b.textContent='重新錄一次';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(c,{type:ty}));const me=$('me');me.src=url;me.hidden=false};
+  rec.start();b.textContent='錄音中，唸完按這裡停止'}
+}
+
+function backup(){const code=()=>btoa(JSON.stringify(S));
+ draw(top('備份進度')+`<div class="card pad"><p>進度存在這支手機的瀏覽器裡。把備份碼貼到 LINE 或備忘錄，換手機或資料不見時就能還原。</p><p class="sub">iPhone 的 Safari 超過 7 天沒打開，可能會自動清掉進度，建議每週備份一次。</p><button class="go mt" data-go="c">複製備份碼</button></div>
+ <h2>還原</h2><textarea id="code" aria-label="貼上備份碼" placeholder="把備份碼貼在這裡"></textarea><button class="mt" data-go="r" style="width:100%">用備份碼還原</button><p id="bm" role="status" class="mt"></p>`,
+ {c:async()=>{const t=document.getElementById('bm');try{await navigator.clipboard.writeText(code());t.textContent='已複製，請貼到 LINE 或備忘錄存起來。'}catch(e){document.getElementById('code').value=code();document.getElementById('code').select();t.textContent='請長按上面的文字，自己複製。'}},
+ r:()=>{const t=document.getElementById('bm');try{const x=JSON.parse(atob(document.getElementById('code').value.trim()));if(!valid(x))throw 0;const w={};W.forEach(v=>{const o=x.w[v.w];if(o&&Number.isInteger(o.step)&&/^\d{4}-\d\d-\d\d$/.test(o.due))w[v.w]={step:o.step,due:o.due,wrong:+o.wrong||0,first:String(o.first||'')}});const sc={};for(const k in x.score||{})if(Array.isArray(x.score[k]))sc[k]=x.score[k].map(Number).filter(n=>n>=0&&n<=100);const ps={};EP.forEach((e,i)=>{const n=+(x.pass||{})[i+1];if(n>=4&&n<=5)ps[i+1]=n});S={w,score:sc,pass:ps};save();t.textContent='還原好了。'}catch(e){t.textContent='備份碼不完整，請重新貼一次。'}}})}
+home();
+}
+</script></body></html>
