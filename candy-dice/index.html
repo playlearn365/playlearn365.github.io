@@ -91,6 +91,16 @@ h1{margin:0;font-weight:900;font-size:clamp(38px,min(9vw,12vh),92px);line-height
 @keyframes pulse{50%{transform:scale(1.05)}}
 .big .seg button{font-size:21px;min-height:56px}
 .row small{display:block;font-size:13px;font-weight:500}.nums button{font-size:21px!important;padding:4px 2px!important}
+#help{font-size:16px;color:#5c4080;background:#ffffffd9;border-radius:99px;padding:8px 20px;min-height:44px;box-shadow:0 3px 0 #4a1d4f26}
+#guide .card{width:min(100%,620px);max-height:calc(100vh - 28px);overflow:auto}
+#guide h2{margin:0;text-align:center;font-weight:900;font-size:26px}
+#guide ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#guide li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:#f8f1fb;border-radius:18px;padding:12px}
+#guide li svg{width:52px;height:52px}
+#guide b{display:block;font-size:18px;color:#d42a78}
+#guide li p{margin:2px 0 0;font-weight:500;font-size:16px;line-height:1.500}
+#guide kbd{font:inherit;font-weight:700;background:#fff;border:2px solid #d9c6ea;border-bottom-width:4px;border-radius:8px;padding:0 6px;white-space:nowrap}
+#guide small{display:block;text-align:center;font-weight:500;color:#7a5a8a}
 .tip{font-size:14px;font-weight:500;margin:0}
 </style>
 <main id="home">
@@ -107,6 +117,7 @@ h1{margin:0;font-weight:900;font-size:clamp(38px,min(9vw,12vh),92px);line-height
   <p class="tip" id="phone" hidden>螢幕有點小，3 到 4 個人一起玩用平板或大螢幕會比較好點。</p>
  </div>
  <button class="btn" id="go">開始闖關</button>
+ <button id="help">老師說明</button>
 </main>
 
 <style>
@@ -273,6 +284,7 @@ h1{margin:0;font-weight:900;font-size:clamp(38px,min(9vw,12vh),92px);line-height
  <div class="pair"><button class="btn grey" id="mb">音樂：開</button><button class="btn grey" id="mr">重新開始</button></div>
  <div class="pair"><button class="btn grey" id="mo">回首頁</button><button class="btn grey" id="mx">繼續玩</button></div>
 </div></div>
+<div class="mask" id="guide" hidden><div class="card" role="dialog" aria-label="老師說明"><h2>老師說明</h2><ol><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="14" fill="#fff"/><rect x="12" y="10" width="28" height="32" rx="5" fill="none" stroke="#7c4ddb" stroke-width="3"/><path d="M18 20h16M18 27h16M18 34h9" stroke="#ff5c9e" stroke-width="3" stroke-linecap="round"/></svg><div><b>1. 開始前先設定</b><p>選好玩法、人數和題數，再按「開始闖關」。</p></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="14" fill="#fff"/><rect x="15" y="8" width="22" height="36" rx="4" fill="none" stroke="#7c4ddb" stroke-width="3"/><rect x="20" y="22" width="12" height="10" rx="2" fill="#ffb21a"/><path d="M22 22v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#ffb21a" stroke-width="2.500"/></svg><div><b>2. 固定畫面，孩子跳不出去</b><p>按 <kbd>最近使用</kbd>（方形鍵，或從底部往上滑並停一下），點 Chrome 畫面上方的圖示，選「固定」。<br>第一次使用：到平板「設定」搜尋「固定」，打開螢幕固定，並勾選解除前要輸入 PIN 碼。</p></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="14" fill="#fff"/><circle cx="26" cy="26" r="15" fill="none" stroke="#e6dcf5" stroke-width="5"/><path d="M26 11a15 15 0 0 1 13 22" fill="none" stroke="#ffb21a" stroke-width="5" stroke-linecap="round"/><path d="M20 22h12M20 30h12" stroke="#7c4ddb" stroke-width="3" stroke-linecap="round"/></svg><div><b>3. 遊戲中的老師鎖</b><p>右上角的選單鈕和聲音鈕要<strong>按住 3 秒</strong>才會打開。選單裡可以給提示、看答案、換新題目、重新開始、回首頁。</p></div></li><li><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="14" fill="#fff"/><rect x="20" y="22" width="12" height="10" rx="2" fill="#4fd1a5"/><path d="M22 22v-4a4 4 0 0 1 8 0" fill="none" stroke="#4fd1a5" stroke-width="2.500"/><path d="M12 42h28" stroke="#7c4ddb" stroke-width="3" stroke-linecap="round"/></svg><div><b>4. 下課解除固定</b><p>同時按住 <kbd>返回</kbd> 和 <kbd>最近使用</kbd>（手勢操作的平板改成往上滑並停住），輸入 PIN 碼，再關掉 Chrome。</p></div></li></ol><small>PIN 碼請向負責的老師詢問，不要寫在孩子看得到的地方。</small><button class="btn" id="gx" style="font-size:19px;padding:11px">知道了</button></div></div>
 <div class="mask" id="end" hidden><div class="card" role="dialog" aria-label="闖關成功">
  <h2>全部闖關成功！</h2><div id="pod"></div>
  <p id="aw" style="color:#c4245f"></p><p id="e1"></p><div id="stairs"></div>
@@ -543,6 +555,8 @@ hold($('#bs'),()=>{unlock();sound=!sound;$('#bs').classList.toggle('off',!sound)
 if(!document.documentElement.requestFullscreen)$('#bf').hidden=true;
 $('#bf').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch{}};
 document.addEventListener('contextmenu',e=>e.preventDefault());
+const guide=v=>{$('#guide').hidden=!v};$('#help').onclick=()=>{unlock();sfx.tap();guide(1)};$('#gx').onclick=()=>guide(0);$('#guide').onclick=e=>{if(e.target.id=='guide')guide(0)};
+if(location.hash=='#teacher')guide(1);addEventListener('hashchange',()=>{if(location.hash=='#teacher')guide(1)});
 home();
 }</script>
 </body>
