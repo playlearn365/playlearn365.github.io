@@ -383,5 +383,5 @@ const sndT=()=>{sound=!sound;const st=`聲音：${sound?"開":"關"}${voice?"":"
 const fsT=async()=>{try{const fe=document.fullscreenElement||document.webkitFullscreenElement;if(!fe)await rq.call(d);else await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}};$("fs").addEventListener("click",fsT);$("fs2").addEventListener("click",fsT);if(!rq)$("fs2").style.display="none";}
 }
 </script>
-</body>
+<script src="max-intro.js"></script></body>
 </html>
